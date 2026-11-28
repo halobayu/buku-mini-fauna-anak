@@ -65,8 +65,30 @@
       "cover": "images/jenis-hiu/cover.webp",
       "file": "books/jenis-hiu.json",
       "pageCount": 6
+    },
+    {
+      "category": "fauna",
+      "cover": "images/jenis-ular-di-dunia/cover.webp",
+      "file": "books/jenis-ular-di-dunia.json",
+      "id": "jenis-ular-di-dunia",
+      "pageCount": 10,
+      "style": "ilustrasi",
+      "subtitle": "Ayo kenali ular-ular di dunia, dari yang sekecil spageti sampai yang sepanjang dua mobil!",
+      "title": "Jenis Ular di Dunia",
+      "topic": "Jenis ular di dunia"
+    },
+    {
+      "category": "fauna",
+      "cover": "images/banu-dan-ular-berbisa/cover.webp",
+      "file": "books/banu-dan-ular-berbisa.json",
+      "id": "banu-dan-ular-berbisa",
+      "pageCount": 10,
+      "style": "pensil",
+      "subtitle": "Ayo berkenalan dengan ular berbisa bersama Banu, dan belajar cara aman saat bertemu mereka!",
+      "title": "Banu dan Ular Berbisa",
+      "topic": "Ular ular berbisa"
     }
   ],
-  "contentVersion": 19,
-  "generatedAt": "2026-11-28T13:04:35.000Z"
+  "contentVersion": 20,
+  "generatedAt": "2026-11-28T15:38:44.000Z"
 }
