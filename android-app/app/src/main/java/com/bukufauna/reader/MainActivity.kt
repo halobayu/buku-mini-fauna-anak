@@ -749,11 +749,11 @@ function spreadHtml(p, pi, t) {
 // carries per-page `textZone` ("atas"/"bawah"/"tengah" + optional
 // "-kiri"/"-kanan"), `separatorOpacity` (0-100) or `layout`, the
 // reader uses them; otherwise it falls back to the overlay default
-// (bawah, 55%). Note the JSON value "gambar-penuh" is the v18
-// mapping of the Space "overlay" layout, so it renders as overlay.
-// (The book JSON today carries none of these per-page fields, so
-// every portrait page uses the default until Bayu's Space placement
-// is carried into the JSON, e.g. content v19.)
+// (bawah, 55%). `textColor` ("hitam"/"putih") is honored for the
+// body text too (v1.9.3). Note the JSON value "gambar-penuh" is the
+// v18 mapping of the Space "overlay" layout, so it renders as overlay.
+// (Content v19/v20 carries all of these per-page fields from the
+// Space drafts, so the defaults above only apply to older books.)
 function portraitHtml(p, pi, t) {
   // Same de-dup as spreadHtml: the label already says
   // "Tahukah Kamu?", so strip those words from the JSON fact.
@@ -780,7 +780,11 @@ function portraitHtml(p, pi, t) {
       head = '<div class="pagetitle"><h3 style="display:inline-block;font-size:' + Math.max(16, px(t.heading)) + 'px;background:rgba(255,255,255,0.75);color:#35322C;border-radius:' + Math.max(10, px(16)) + 'px;padding:' + Math.max(6, px(10)) + 'px ' + Math.max(10, px(18)) + 'px;text-shadow:none">' + esc(p.heading) + '</h3></div>';
     }
   }
-  var bodyT = '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(13, px(t.body + 4.5)) + 'px">' + esc(p.body || "") + '</p>';
+  // v1.9.3: the body honors the Space text color — "hitam" renders as
+  // dark ink with a soft light shadow (same ink as the white-framed
+  // heading/fact), "putih" (or missing) keeps the white + dark shadow.
+  var darkText = String(p.textColor || "putih").toLowerCase() === "hitam";
+  var bodyT = '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(13, px(t.body + 4.5)) + 'px' + (darkText ? ';color:#35322C;text-shadow:0 1px 6px rgba(255,255,255,.55),0 1px 2px rgba(255,255,255,.4)' : '') + '">' + esc(p.body || "") + '</p>';
   var factT = "";
   if (fact) {
     factT = '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(12, px(t.fact)) + 'px;font-weight:600;line-height:1.45;background:rgba(255,255,255,0.75);color:#35322C;border-radius:' + Math.max(10, px(18)) + 'px;padding:' + Math.max(8, px(12)) + 'px ' + Math.max(10, px(18)) + 'px;text-shadow:none">'
