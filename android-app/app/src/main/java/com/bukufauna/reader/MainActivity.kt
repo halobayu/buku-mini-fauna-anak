@@ -275,7 +275,8 @@ class MainActivity : Activity() {
     private fun shelfPage(manifestJson: String, status: String): String {
         return SHELF_HEAD +
             "<script>var MANIFEST = " + jsJson(manifestJson) +
-            ";var STATUS = " + JSONObject.quote(status) + ";</script>" +
+            ";var STATUS = " + JSONObject.quote(status) +
+            ";var APP_VERSION = " + JSONObject.quote(BuildConfig.VERSION_NAME) + ";</script>" +
             STYLE_SCRIPT + SHELF_SCRIPT + "</body></html>"
     }
 
@@ -362,12 +363,48 @@ body{background:#26231E;color:#F2EDE2}
 .book{background:#332E26}
 .empty p{color:#B4AB99}
 }
+/* Pengaturan (gear) — pindah dari halaman buku ke rak (v1.9.4). */
+.gearbtn{position:fixed;top:12px;right:12px;z-index:50;width:48px;height:48px;border-radius:999px;border:0;padding:0;color:#5C5041;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:0;background:#E9E5DD;box-shadow:5px 5px 10px rgba(133,122,102,.5), -5px -5px 10px rgba(255,255,255,.95)}
+.gearbtn:active{transform:scale(.95)}
+.settings-backdrop{position:fixed;inset:0;background:rgba(20,16,10,.45);z-index:60;display:none}
+.settings-backdrop.open{display:block}
+.settings-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(420px,88vw);background:#E9E5DD;color:#35322C;border-radius:28px;padding:22px;box-shadow:10px 10px 24px rgba(0,0,0,.35);display:none}
+.settings-panel.open{display:block}
+.settings-panel h2{margin:0 0 4px;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:22px}
+.settings-panel h3{margin:18px 0 8px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#655E52}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:0;border-radius:999px;padding:11px 0;font-size:15px;font-weight:700;color:#5C5041;background:#DED8CB;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#6F6152;color:#fff}
+.settings-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:999px;border:0;background:#DED8CB;color:#5C5041;font-size:18px;cursor:pointer}
+.upd-btn{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;color:#fff;background:#6F6152;cursor:pointer}
+.upd-status{font-size:14px;font-weight:600;color:#5C5041;line-height:1.45;margin:10px 0 0}
+.upd-status a{color:#6F6152}
 </style></head>
 <body>
 <div class="wrap">
 <h1>&#129409; Rak Buku Fauna</h1>
 <p class="sub">Pilih buku di rak, lalu buka dan balik halamannya seperti buku beneran — satu halaman penuh, tanpa scroll.</p>
 <div id="app"></div>
+</div>
+<button class="gearbtn" id="gearBtn" aria-label="Pengaturan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<div class="settings-backdrop" id="settingsBackdrop"></div>
+<div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Pengaturan">
+<button class="settings-close" id="settingsClose" aria-label="Tutup">&#10005;</button>
+<h2>Pengaturan</h2>
+<h3>Ukuran teks</h3>
+<div class="seg" id="fontSeg">
+<button data-size="kecil" aria-pressed="false">Kecil</button>
+<button data-size="sedang" aria-pressed="true">Sedang</button>
+<button data-size="besar" aria-pressed="false">Besar</button>
+</div>
+<h3>Pembaruan aplikasi</h3>
+<p class="upd-status" id="updVersion"></p>
+<button class="upd-btn" id="checkUpdBtn">Periksa update</button>
+<p class="upd-status" id="updStatus"></p>
+<div id="updFound" style="display:none;margin-top:10px">
+<p class="upd-status" id="updFoundText" style="margin:0 0 10px"></p>
+<button class="upd-btn" id="dlUpdBtn">Unduh &amp; pasang</button>
+</div>
 </div>
 """
 
@@ -413,6 +450,58 @@ function renderShelf() {
 }
 window.addEventListener("resize", renderShelf);
 renderShelf();
+// Pengaturan (gear) — pindah dari halaman buku ke rak (v1.9.4) supaya
+// halaman buku bersih. Ukuran teks disimpan di localStorage
+// (bm_reader_font); halaman buku hanya membaca pilihan tersimpan saat
+// dibuka (lihat FONT_SCALES di READER_SCRIPT). "Periksa update"
+// memakai APP_VERSION yang disuntikkan shelfPage().
+var FONT_SCALES = {"kecil": 0.85, "sedang": 1.0, "besar": 1.2};
+var fontChoice = "sedang";
+try { var savedFont = localStorage.getItem("bm_reader_font"); if (FONT_SCALES[savedFont]) fontChoice = savedFont; } catch (e) {}
+function syncFontButtons() { var b = document.querySelectorAll("#fontSeg button"); for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-size") === fontChoice ? "true" : "false"); }
+function setFontSize(choice) { if (!FONT_SCALES[choice]) return; fontChoice = choice; try { localStorage.setItem("bm_reader_font", choice); } catch (e) {} syncFontButtons(); }
+function openSettings() { syncFontButtons(); var v = (typeof APP_VERSION !== "undefined" && APP_VERSION) ? APP_VERSION : "?"; var el = document.getElementById("updVersion"); if (el) el.textContent = "Versi terpasang: v" + v; document.getElementById("settingsPanel").classList.add("open"); document.getElementById("settingsBackdrop").classList.add("open"); }
+function closeSettings() { document.getElementById("settingsPanel").classList.remove("open"); document.getElementById("settingsBackdrop").classList.remove("open"); }
+function compareVer(a, b) { var pa = String(a).split("."), pb = String(b).split("."); for (var i = 0; i < Math.max(pa.length, pb.length); i++) { var na = parseInt(pa[i] || "0", 10) || 0, nb = parseInt(pb[i] || "0", 10) || 0; if (na !== nb) return na > nb ? 1 : -1; } return 0; }
+function checkUpdate() {
+  var st = document.getElementById("updStatus");
+  var found = document.getElementById("updFound");
+  if (found) found.style.display = "none";
+  if (st) st.textContent = "Memeriksa…";
+  fetch("https://api.github.com/repos/halobayu/buku-mini-fauna-anak/releases/latest")
+    .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(rel) {
+      var tag = rel.tag_name || "";
+      var ver = tag.replace(/^apk-v/i, "");
+      var cur = (typeof APP_VERSION !== "undefined" && APP_VERSION) ? APP_VERSION : "0";
+      if (!ver) { if (st) st.textContent = "Tidak bisa membaca versi rilis terbaru."; return; }
+      if (compareVer(ver, cur) > 0) {
+        var apk = null;
+        var assets = rel.assets || [];
+        for (var i = 0; i < assets.length; i++) { if (/\.apk$/i.test(assets[i].name || "")) { apk = assets[i]; break; } }
+        var ft = document.getElementById("updFoundText");
+        if (ft) ft.textContent = "Versi baru tersedia: v" + ver + " (terpasang v" + cur + ").";
+        if (apk) {
+          var dl = document.getElementById("dlUpdBtn");
+          if (dl) dl.setAttribute("data-url", apk.browser_download_url);
+          if (found) found.style.display = "block";
+          if (st) st.textContent = "";
+        } else {
+          if (st) st.innerHTML = "Versi baru v" + ver + " tersedia, tapi rilisnya tidak membawa file APK. <a href=\"open:" + rel.html_url + "\">Buka halaman rilis</a>";
+        }
+      } else {
+        if (st) st.textContent = "Sudah versi terbaru (v" + cur + ").";
+      }
+    })
+    .catch(function() { if (st) st.textContent = "Gagal memeriksa update — periksa internet lalu coba lagi."; });
+}
+document.getElementById("gearBtn").addEventListener("click", openSettings);
+document.getElementById("settingsClose").addEventListener("click", closeSettings);
+document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
+document.getElementById("checkUpdBtn").addEventListener("click", checkUpdate);
+document.getElementById("dlUpdBtn").addEventListener("click", function() { var u = this.getAttribute("data-url"); if (u) location.href = "update:" + encodeURIComponent(u); });
+var segBtns = document.querySelectorAll("#fontSeg button");
+for (var i = 0; i < segBtns.length; i++) segBtns[i].addEventListener("click", function() { setFontSize(this.getAttribute("data-size")); });
 </script>"""
 
 private val READER_HEAD = """<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -501,10 +590,6 @@ button{font-family:inherit}
 .textzone>*{flex:0 0 auto}
 .botscrim{position:absolute;left:0;right:0;bottom:0;height:66%;z-index:5;pointer-events:none}
 .overlaytext{color:#fff;font-weight:700;line-height:1.42;text-shadow:0 2px 8px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.5)}
-.pagetitle{position:absolute;left:0;right:0;top:0;z-index:10;padding:7% 8% 0;pointer-events:none}
-.pagetitle h3{margin:0;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;line-height:1.15;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
-.spreadhead{display:flex;align-items:center;gap:14px}
-.spreadhead h3{margin:0;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;line-height:1.15}
 .rule{display:flex;gap:6px}
 .rule i{display:block;height:8px;border-radius:99px}
 .anchor{border-radius:24px;font-weight:700;line-height:1.42;margin:0;box-shadow:7px 7px 14px rgba(133,122,102,.5), -7px -7px 14px rgba(255,255,255,.95)}
@@ -516,21 +601,6 @@ button{font-family:inherit}
 .endinner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .endinner h2{font-family:'Fredoka','Nunito',sans-serif;font-weight:600}
 .endbtn{display:inline-block;color:#fff;text-decoration:none;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,.3), inset 0 -4px 0 rgba(0,0,0,.2), 0 14px 24px -10px rgba(90,78,58,.5)}
-.gearbtn{position:fixed;top:12px;right:12px;z-index:50;width:48px;height:48px;border-radius:999px;border:0;padding:0;color:#5C5041;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:0;background:#E9E5DD;box-shadow:5px 5px 10px rgba(133,122,102,.5), -5px -5px 10px rgba(255,255,255,.95)}
-.gearbtn:active{transform:scale(.95)}
-.settings-backdrop{position:fixed;inset:0;background:rgba(20,16,10,.45);z-index:60;display:none}
-.settings-backdrop.open{display:block}
-.settings-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(420px,88vw);background:#E9E5DD;color:#35322C;border-radius:28px;padding:22px;box-shadow:10px 10px 24px rgba(0,0,0,.35);display:none}
-.settings-panel.open{display:block}
-.settings-panel h2{margin:0 0 4px;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:22px}
-.settings-panel h3{margin:18px 0 8px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#655E52}
-.seg{display:flex;gap:8px}
-.seg button{flex:1;border:0;border-radius:999px;padding:11px 0;font-size:15px;font-weight:700;color:#5C5041;background:#DED8CB;cursor:pointer}
-.seg button[aria-pressed="true"]{background:#6F6152;color:#fff}
-.settings-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:999px;border:0;background:#DED8CB;color:#5C5041;font-size:18px;cursor:pointer}
-.upd-btn{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:700;color:#fff;background:#6F6152;cursor:pointer}
-.upd-status{font-size:14px;font-weight:600;color:#5C5041;line-height:1.45;margin:10px 0 0}
-.upd-status a{color:#6F6152}
 </style></head>
 <body>
 <div id="stage"></div>
@@ -538,26 +608,6 @@ button{font-family:inherit}
 <button class="edge" id="edgeR" aria-label="Ketuk tepi kanan untuk halaman berikutnya"></button>
 <a id="backbtn" href="shelf:" aria-label="Kembali ke rak buku"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.3 4.6 8.1 4 5.5 4c-.5 0-1 .1-1.5.2v13.1c.5-.1 1-.2 1.5-.2 2.6 0 4.8.6 6.5 2.2 1.7-1.6 3.9-2.2 6.5-2.2.5 0 1 .1 1.5.2V4.2c-.5-.1-1-.2-1.5-.2-2.6 0-4.8.6-6.5 2.2z"/><path d="M12 6.2v13.1"/></svg></a>
 <button class="navbtn" id="prevBtn" aria-label="Halaman sebelumnya"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button><div id="pageind"><span id="indlabel"></span><div class="progbar" id="progbar"><div id="prog"></div></div></div><button class="navbtn" id="nextBtn" aria-label="Halaman berikutnya"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-<button class="gearbtn" id="gearBtn" aria-label="Pengaturan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-<div class="settings-backdrop" id="settingsBackdrop"></div>
-<div class="settings-panel" id="settingsPanel" role="dialog" aria-label="Pengaturan">
-<button class="settings-close" id="settingsClose" aria-label="Tutup">&#10005;</button>
-<h2>Pengaturan</h2>
-<h3>Ukuran teks</h3>
-<div class="seg" id="fontSeg">
-<button data-size="kecil" aria-pressed="false">Kecil</button>
-<button data-size="sedang" aria-pressed="true">Sedang</button>
-<button data-size="besar" aria-pressed="false">Besar</button>
-</div>
-<h3>Pembaruan aplikasi</h3>
-<p class="upd-status" id="updVersion"></p>
-<button class="upd-btn" id="checkUpdBtn">Periksa update</button>
-<p class="upd-status" id="updStatus"></p>
-<div id="updFound" style="display:none;margin-top:10px">
-<p class="upd-status" id="updFoundText" style="margin:0 0 10px"></p>
-<button class="upd-btn" id="dlUpdBtn">Unduh &amp; pasang</button>
-</div>
-</div>
 """
 
 private val READER_SCRIPT = """<script>
@@ -587,53 +637,18 @@ var TIERS = [
   {body: 16, fact: 17, heading: 28, gap: 16, imgPct: 46},
   {body: 15, fact: 15.5, heading: 25.5, gap: 14, imgPct: 42}
 ];
-// Ukuran teks (pengaturan gear): Kecil/Sedang/Besar, disimpan di
-// localStorage, diterapkan sebagai faktor skala pada TIERS (body,
-// funFact, heading). Judul cover TIDAK ikut skala (coverHtml tidak
-// memakai TIERS), jadi tetap besar dominan. Default Sedang = ukuran
-// hasil perubahan font v1.9.
+// Ukuran teks: Kecil/Sedang/Besar, dipilih di rak buku (gear di
+// SHELF_HEAD/SHELF_SCRIPT, v1.9.4) dan disimpan di localStorage
+// (bm_reader_font). Halaman buku hanya MEMBACA pilihan tersimpan dan
+// menerapkannya sebagai faktor skala pada TIERS (body, funFact,
+// heading). Judul cover TIDAK ikut skala (coverHtml tidak memakai
+// TIERS), jadi tetap besar dominan. Default Sedang = ukuran hasil
+// perubahan font v1.9.
 var FONT_SCALES = {"kecil": 0.85, "sedang": 1.0, "besar": 1.2};
 var fontChoice = "sedang";
 try { var savedFont = localStorage.getItem("bm_reader_font"); if (FONT_SCALES[savedFont]) fontChoice = savedFont; } catch (e) {}
 function fontScale() { return FONT_SCALES[fontChoice] || 1.0; }
 function scaledTier(t) { var s = fontScale(); return {body: t.body * s, fact: t.fact * s, heading: t.heading * s, gap: t.gap, imgPct: t.imgPct}; }
-function syncFontButtons() { var b = document.querySelectorAll("#fontSeg button"); for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-size") === fontChoice ? "true" : "false"); }
-function setFontSize(choice) { if (!FONT_SCALES[choice]) return; fontChoice = choice; try { localStorage.setItem("bm_reader_font", choice); } catch (e) {} syncFontButtons(); render(false); }
-function openSettings() { syncFontButtons(); var v = (typeof APP_VERSION !== "undefined" && APP_VERSION) ? APP_VERSION : "?"; var el = document.getElementById("updVersion"); if (el) el.textContent = "Versi terpasang: v" + v; document.getElementById("settingsPanel").classList.add("open"); document.getElementById("settingsBackdrop").classList.add("open"); }
-function closeSettings() { document.getElementById("settingsPanel").classList.remove("open"); document.getElementById("settingsBackdrop").classList.remove("open"); }
-function compareVer(a, b) { var pa = String(a).split("."), pb = String(b).split("."); for (var i = 0; i < Math.max(pa.length, pb.length); i++) { var na = parseInt(pa[i] || "0", 10) || 0, nb = parseInt(pb[i] || "0", 10) || 0; if (na !== nb) return na > nb ? 1 : -1; } return 0; }
-function checkUpdate() {
-  var st = document.getElementById("updStatus");
-  var found = document.getElementById("updFound");
-  if (found) found.style.display = "none";
-  if (st) st.textContent = "Memeriksa…";
-  fetch("https://api.github.com/repos/halobayu/buku-mini-fauna-anak/releases/latest")
-    .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function(rel) {
-      var tag = rel.tag_name || "";
-      var ver = tag.replace(/^apk-v/i, "");
-      var cur = (typeof APP_VERSION !== "undefined" && APP_VERSION) ? APP_VERSION : "0";
-      if (!ver) { if (st) st.textContent = "Tidak bisa membaca versi rilis terbaru."; return; }
-      if (compareVer(ver, cur) > 0) {
-        var apk = null;
-        var assets = rel.assets || [];
-        for (var i = 0; i < assets.length; i++) { if (/\.apk$/i.test(assets[i].name || "")) { apk = assets[i]; break; } }
-        var ft = document.getElementById("updFoundText");
-        if (ft) ft.textContent = "Versi baru tersedia: v" + ver + " (terpasang v" + cur + ").";
-        if (apk) {
-          var dl = document.getElementById("dlUpdBtn");
-          if (dl) dl.setAttribute("data-url", apk.browser_download_url);
-          if (found) found.style.display = "block";
-          if (st) st.textContent = "";
-        } else {
-          if (st) st.innerHTML = "Versi baru v" + ver + " tersedia, tapi rilisnya tidak membawa file APK. <a href=\"open:" + rel.html_url + "\">Buka halaman rilis</a>";
-        }
-      } else {
-        if (st) st.textContent = "Sudah versi terbaru (v" + cur + ").";
-      }
-    })
-    .catch(function() { if (st) st.textContent = "Gagal memeriksa update — periksa internet lalu coba lagi."; });
-}
 function isLandscape() { return window.innerWidth / Math.max(1, window.innerHeight) > 1.05; }
 function S() {
   // Tablet: wider design canvas -> smaller scale -> type renders
@@ -712,12 +727,9 @@ function spreadHtml(p, pi, t) {
   var widths = [64, 38, 22];
   var rule = "";
   for (var i = 0; i < 3; i++) rule += '<i style="background:' + NEU.rule[i] + ';width:' + Math.max(10, px(widths[i])) + 'px"></i>';
-  // The heading stands alone — no number badge beside it (v1.5,
-  // Space parity): the page number lives only in the bottom bar's
-  // "Halaman X dari 6" label + progress bar.
-  var h = '<div class="spreadhead">'
-    + '<h3 style="font-size:' + Math.max(16, px(t.heading)) + 'px;color:' + pal.ink + '">' + esc(p.heading) + '</h3></div>'
-    + '<div class="rule">' + rule + '</div>'
+  // v1.9.4: the page heading is NOT rendered (Space parity — the Space
+  // reading page shows no page title); the spread starts with the rule.
+  var h = '<div class="rule">' + rule + '</div>'
     + '<p class="anchor" style="font-size:' + Math.max(13, px(t.body + 4.5)) + 'px;color:' + pal.ink
     + ';background:' + pal.wash
     + ';padding:' + Math.max(8, px(16)) + 'px ' + Math.max(10, px(22)) + 'px">' + esc(parts.anchor) + '</p>';
@@ -739,19 +751,25 @@ function spreadHtml(p, pi, t) {
 // like the Space reading page with layout "overlay" (all Hiu + Dino
 // pages are set to overlay in the Space). A black gradient scrim
 // sits behind the text so the white text stays readable.
-// The heading is a white overlay title at the top (except when the
-// text zone itself is at the top, where it joins the text block).
-// The whole body is one white block; the fun fact follows as white
-// text with a plain "Tahukah Kamu?" label. The text wrapper keeps
-// id="textzone" (with no background of its own) so fitCheck() can
-// still shrink the type tier when the text overflows.
+// v1.9.4: the page heading is NOT rendered at all (Space parity — the
+// Space reading page shows no page title, so neither does the reader).
+// The whole body is one block (white bold text directly on the image,
+// or dark text on a white paper bubble when the Space text color is
+// "hitam" — v1.9.4); the fun fact is a gold-bordered paper box with
+// a gold "TAHUKAH KAMU?" label, placed per its own factPosition
+// (v1.9.4) or right after the body when it follows the text.
+// The text wrapper keeps id="textzone" (with no background of its
+// own) so fitCheck() can still shrink the type tier when the text
+// overflows.
 // Placement is forward-compatible with the Space: when the book JSON
 // carries per-page `textZone` ("atas"/"bawah"/"tengah" + optional
 // "-kiri"/"-kanan"), `separatorOpacity` (0-100) or `layout`, the
 // reader uses them; otherwise it falls back to the overlay default
 // (bawah, 55%). `textColor` ("hitam"/"putih") is honored for the
-// body text too (v1.9.3). Note the JSON value "gambar-penuh" is the
-// v18 mapping of the Space "overlay" layout, so it renders as overlay.
+// body text (v1.9.3, paper bubble since v1.9.4), and the fact box
+// honors `factPosition`/`factSize`/`factOpacity` (v1.9.4). Note the
+// JSON value "gambar-penuh" is the v18 mapping of the Space "overlay"
+// layout, so it renders as overlay.
 // (Content v19/v20 carries all of these per-page fields from the
 // Space drafts, so the defaults above only apply to older books.)
 function portraitHtml(p, pi, t) {
@@ -769,32 +787,42 @@ function portraitHtml(p, pi, t) {
   var aMid = Math.round(a * 0.5 * 100) / 100;
   var align = horiz === "kiri" ? "flex-start" : horiz === "kanan" ? "flex-end" : "center";
   var talign = horiz === "kiri" ? "left" : horiz === "kanan" ? "right" : "center";
-  var head = "";
-  var headInZone = "";
-  if (p.heading) {
-    if (vert === "atas") {
-      // The zone itself is at the top: the heading joins the text
-      // block instead of floating separately over it.
-      headInZone = '<p class="overlaytext" style="margin:0;font-size:' + Math.max(18, px(t.heading)) + 'px;font-weight:800;background:rgba(255,255,255,0.75);color:#35322C;border-radius:' + Math.max(10, px(16)) + 'px;padding:' + Math.max(6, px(10)) + 'px ' + Math.max(10, px(18)) + 'px;text-shadow:none">' + esc(p.heading) + '</p>';
-    } else {
-      head = '<div class="pagetitle"><h3 style="display:inline-block;font-size:' + Math.max(16, px(t.heading)) + 'px;background:rgba(255,255,255,0.75);color:#35322C;border-radius:' + Math.max(10, px(16)) + 'px;padding:' + Math.max(6, px(10)) + 'px ' + Math.max(10, px(18)) + 'px;text-shadow:none">' + esc(p.heading) + '</h3></div>';
-    }
-  }
-  // v1.9.3: the body honors the Space text color — "hitam" renders as
-  // dark ink with a soft light shadow (same ink as the white-framed
-  // heading/fact), "putih" (or missing) keeps the white + dark shadow.
+  // v1.9.4: the body honors the Space text color, and the fact box
+  // honors its own Space settings (position/size/opacity) and style.
+  // "hitam" body text sits on a white paper bubble like the Space
+  // preview (bare dark text on the image did not match the Space);
+  // "putih" (or missing) keeps white + dark shadow, no bubble.
   var darkText = String(p.textColor || "putih").toLowerCase() === "hitam";
+  // v1.9.4 revisi ke-4: body TRANSPARAN seperti Space (tanpa gelembung
+  // putih) — teks gelap langsung di atas gambar + bayangan putih lembut.
+  // Gelembung putih di revisi 1.9.4 adalah salah baca saya atas Space.
   var bodyT = '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(13, px(t.body + 4.5)) + 'px' + (darkText ? ';color:#35322C;text-shadow:0 1px 6px rgba(255,255,255,.55),0 1px 2px rgba(255,255,255,.4)' : '') + '">' + esc(p.body || "") + '</p>';
+  // Fact box: Space style (paper box, gold border + gold label) and
+  // its own position/size/opacity. "ikut-teks" (or missing) keeps the
+  // box inside the text zone right after the body; any other position
+  // gets its own absolutely-positioned container (see factBox below).
+  var factPos = String(p.factPosition || "ikut-teks").toLowerCase();
+  var factOp = (p.factOpacity === undefined || p.factOpacity === null)
+    ? 85 : Math.max(0, Math.min(100, p.factOpacity));
+  var factSizeF = {"kecil": 1, "sedang": 1.12, "besar": 1.25}[String(p.factSize || "kecil").toLowerCase()] || 1;
+  var factMaxW = (factPos === "ikut-teks") ? "" : ";max-width:60%";
+  // Fact text aligns with the fact box's own horizontal position, not
+  // the body text's zone (a left-placed box had center-aligned text).
+  var factFp = factPos.split("-");
+  var factFhoriz = factFp[1] === "kiri" ? "kiri" : factFp[1] === "kanan" ? "kanan" : "tengah";
+  var factAlign = factPos === "ikut-teks" ? talign : (factFhoriz === "kiri" ? "left" : factFhoriz === "kanan" ? "right" : "center");
   var factT = "";
+  // Fact box colors = the Space's literal codes (rev. 6, from Space
+  // source via inspection — NOT screenshot sampling): label #8a6410,
+  // border --gold #d9a13b, interior --paper #f6ecd4. The earlier
+  // #c7a25a/#f5efd9 were screenshot estimates and visibly too bright.
   if (fact) {
-    factT = '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(12, px(t.fact)) + 'px;font-weight:600;line-height:1.45;background:rgba(255,255,255,0.75);color:#35322C;border-radius:' + Math.max(10, px(18)) + 'px;padding:' + Math.max(8, px(12)) + 'px ' + Math.max(10, px(18)) + 'px;text-shadow:none">'
-      + '<span style="font-weight:800">&#128161; Tahukah Kamu?</span> ' + esc(fact) + '</p>';
+    factT = '<p class="overlaytext" style="margin:0;text-align:' + factAlign + ';font-size:' + Math.max(12, px(t.fact * factSizeF)) + 'px;font-weight:600;line-height:1.45;background:rgba(246,236,212,' + (factOp / 100) + ');color:#35322C;border:3px solid #d9a13b;border-radius:' + Math.max(10, px(18)) + 'px;padding:' + Math.max(8, px(12)) + 'px ' + Math.max(10, px(18)) + 'px;text-shadow:none' + factMaxW + '">'
+      + '<span style="font-weight:800;color:#8a6410">TAHUKAH KAMU?</span><br>' + esc(fact) + '</p>';
   }
   // The scrim follows the zone's side: bottom gradient for "bawah",
-  // top gradient for "atas", full dark overlay for "tengah". A thin
-  // top scrim stays for the heading whenever the zone is not "atas".
+  // top gradient for "atas", full dark overlay for "tengah".
   var scrim = "";
-  var topScrim = '<div class="topscrim" style="background:linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0) 100%)"></div>';
   var tzPos = "";
   var tzPad = "";
   if (vert === "atas") {
@@ -811,10 +839,29 @@ function portraitHtml(p, pi, t) {
     tzPad = "padding:" + px(16) + "px " + px(48) + "px " + (px(44) + 76) + "px;";
   }
   var tzJustify = vert === "atas" ? "flex-start" : vert === "tengah" ? "center" : "flex-end";
+  // Independent fact position: the same 8 positions as the text zone.
+  var factBox = "";
+  var factInZone = factT;
+  if (fact && factPos !== "ikut-teks") {
+    var fvert = factFp[0] === "atas" ? "atas" : factFp[0] === "tengah" ? "tengah" : "bawah";
+    var fhoriz = factFhoriz;
+    var falign = fhoriz === "kiri" ? "flex-start" : fhoriz === "kanan" ? "flex-end" : "center";
+    var fJustify = fvert === "atas" ? "flex-start" : fvert === "tengah" ? "center" : "flex-end";
+    var fPos = fvert === "atas" ? "top:0;" : fvert === "tengah" ? "top:0;bottom:0;" : "bottom:0;";
+    // v1.9.4: no heading anymore, so a top fact box uses the plain top
+    // padding like every other position.
+    var fTopPad = "padding:" + px(20) + "px " + px(48) + "px " + px(16) + "px;";
+    var fPad = fvert === "atas" ? fTopPad
+      : fvert === "tengah" ? "padding:" + px(16) + "px " + px(48) + "px " + px(16) + "px;"
+      : "padding:" + px(16) + "px " + px(48) + "px " + (px(44) + 76) + "px;";
+    factBox = '<div class="textzone" style="position:absolute;left:0;right:0;' + fPos + 'z-index:10;max-height:62%;justify-content:' + fJustify + ';align-items:' + falign + ';' + fPad + '">' + factT + '</div>';
+    factInZone = "";
+  }
   return '<div class="sheet" style="background:' + pal.paper + ';color:' + pal.ink + '">'
-    + '<img class="whole" src="' + p.image + '" alt=""/>' + scrim + (vert === "atas" ? "" : topScrim) + head
+    + '<img class="whole" src="' + p.image + '" alt=""/>' + scrim
     + '<div id="textzone" class="textzone" style="position:absolute;left:0;right:0;' + tzPos + 'z-index:10;max-height:62%;justify-content:' + tzJustify + ';align-items:' + align + ';gap:' + px(t.gap) + 'px;' + tzPad + '">'
-    + headInZone + bodyT + factT + '</div>'
+    + bodyT + factInZone + '</div>'
+    + factBox
     + '</div>';
 }
 function coverHtml() {
@@ -980,13 +1027,6 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "ArrowRight") goNext();
   if (e.key === "ArrowLeft") goPrev();
 });
-document.getElementById("gearBtn").addEventListener("click", openSettings);
-document.getElementById("settingsClose").addEventListener("click", closeSettings);
-document.getElementById("settingsBackdrop").addEventListener("click", closeSettings);
-document.getElementById("checkUpdBtn").addEventListener("click", checkUpdate);
-document.getElementById("dlUpdBtn").addEventListener("click", function() { var u = this.getAttribute("data-url"); if (u) location.href = "update:" + encodeURIComponent(u); });
-var segBtns = document.querySelectorAll("#fontSeg button");
-for (var i = 0; i < segBtns.length; i++) segBtns[i].addEventListener("click", function() { setFontSize(this.getAttribute("data-size")); });
 var resizeTimer = null;
 window.addEventListener("resize", function() {
   if (resizeTimer) clearTimeout(resizeTimer);
