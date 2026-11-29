@@ -795,10 +795,23 @@ function portraitHtml(p, pi, t) {
   // preview (bare dark text on the image did not match the Space);
   // "putih" (or missing) keeps white + dark shadow, no bubble.
   var darkText = String(p.textColor || "putih").toLowerCase() === "hitam";
+  // v1.9.6 (revisi 29 Nov — "Kotak kertas" DITOLAK Bayu 10:32: "saya
+  // ga mau klo naskah nya ada kotaknya"): "Kolom sempit" per-page
+  // option — body tetap transparan langsung di atas gambar (tanpa
+  // panel), tapi kolomnya sempit, padet kayak buku cetak (foto
+  // referensi Bayu). Posisi kolom + rata teks ngikutin zona teks
+  // halaman (zona tengah → rata tengah kayak buku cetak), bukan
+  // selalu tengah. Scrim tetap dilewati di mode ini ("ga ada overlay
+  // nya untuk text"). Field: textStyle "overlay" (default) atau
+  // "sempit", dari Space draft. max-width 67% dari container =
+  // ~60% lebar halaman.
+  var narrowText = String(p.textStyle || "overlay").toLowerCase() === "sempit";
   // v1.9.4 revisi ke-4: body TRANSPARAN seperti Space (tanpa gelembung
   // putih) — teks gelap langsung di atas gambar + bayangan putih lembut.
   // Gelembung putih di revisi 1.9.4 adalah salah baca saya atas Space.
-  var bodyT = '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(13, px(t.body + 4.5)) + 'px' + (darkText ? ';color:#35322C;text-shadow:0 1px 6px rgba(255,255,255,.55),0 1px 2px rgba(255,255,255,.4)' : '') + '">' + esc(p.body || "") + '</p>';
+  var bodyT = narrowText
+    ? '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(13, px(t.body + 4.5)) + 'px;max-width:67%' + (darkText ? ';color:#35322C;text-shadow:0 1px 6px rgba(255,255,255,.55),0 1px 2px rgba(255,255,255,.4)' : '') + '">' + esc(p.body || "") + '</p>'
+    : '<p class="overlaytext" style="margin:0;text-align:' + talign + ';font-size:' + Math.max(13, px(t.body + 4.5)) + 'px' + (darkText ? ';color:#35322C;text-shadow:0 1px 6px rgba(255,255,255,.55),0 1px 2px rgba(255,255,255,.4)' : '') + '">' + esc(p.body || "") + '</p>';
   // Fact box: Space style (paper box, gold border + gold label) and
   // its own position/size/opacity. "ikut-teks" (or missing) keeps the
   // box inside the text zone right after the body; any other position
@@ -844,6 +857,7 @@ function portraitHtml(p, pi, t) {
     tzPos = "bottom:0;";
     tzPad = "padding:" + px(16) + "px " + px(48) + "px " + (px(44) + 76) + "px;";
   }
+  if (narrowText) scrim = ""; // v1.9.6: no overlay/scrim in narrow-column mode.
   var tzJustify = vert === "atas" ? "flex-start" : vert === "tengah" ? "center" : "flex-end";
   // Independent fact position: the same 8 positions as the text zone.
   var factBox = "";
