@@ -886,9 +886,15 @@ function portraitHtml(p, pi, t) {
   if (sep <= 0) scrim = ""; // v1.9.7 rev. 2: sep 0 = no scrim div at all.
   var tzJustify = vert === "atas" ? "flex-start" : vert === "tengah" ? "center" : "flex-end";
   // Independent fact position: the same 8 positions as the text zone.
+  // v1.9.8: except when the fact position IS the text zone's corner —
+  // a separate layer would anchor to the same edge and overlap the
+  // body text (Jenis Ular p5: textZone + factPosition both
+  // "bawah-kiri"), so the fact stays inside the text zone instead.
+  var factFvert = factFp[0] === "atas" ? "atas" : factFp[0] === "tengah" ? "tengah" : "bawah";
+  var factSameCorner = factPos !== "ikut-teks" && factFvert === vert && factFhoriz === horiz;
   var factBox = "";
   var factInZone = factT;
-  if (fact && factPos !== "ikut-teks") {
+  if (fact && factPos !== "ikut-teks" && !factSameCorner) {
     var fvert = factFp[0] === "atas" ? "atas" : factFp[0] === "tengah" ? "tengah" : "bawah";
     var fhoriz = factFhoriz;
     var falign = fhoriz === "kiri" ? "flex-start" : fhoriz === "kanan" ? "flex-end" : "center";
