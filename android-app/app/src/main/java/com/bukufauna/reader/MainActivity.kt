@@ -588,6 +588,7 @@ button{font-family:inherit}
 .melts{position:absolute;top:0;bottom:0;width:34%;z-index:10;pointer-events:none}
 .textzone{position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden;min-height:0;min-width:0}
 .textzone>*{flex:0 0 auto}
+.topscrim{position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:none}
 .botscrim{position:absolute;left:0;right:0;bottom:0;height:66%;z-index:5;pointer-events:none}
 .overlaytext{color:#fff;font-weight:700;line-height:1.42;text-shadow:0 2px 8px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.5)}
 .rule{display:flex;gap:6px}
@@ -749,8 +750,9 @@ function spreadHtml(p, pi, t) {
 // whole sheet and the text sits ON it directly — white bold text with
 // a dark text-shadow, no bubble, no paper panel anywhere — exactly
 // like the Space reading page with layout "overlay" (all Hiu + Dino
-// pages are set to overlay in the Space). A black gradient scrim
-// sits behind the text so the white text stays readable.
+// pages are set to overlay in the Space). A gradient scrim
+// sits behind the text so it stays readable — black behind white
+// text, white behind black text (v1.9.5).
 // v1.9.4: the page heading is NOT rendered at all (Space parity — the
 // Space reading page shows no page title, so neither does the reader).
 // The whole body is one block (white bold text directly on the image,
@@ -821,20 +823,24 @@ function portraitHtml(p, pi, t) {
       + '<span style="font-weight:800;color:#8a6410">TAHUKAH KAMU?</span><br>' + esc(fact) + '</p>';
   }
   // The scrim follows the zone's side: bottom gradient for "bawah",
-  // top gradient for "atas", full dark overlay for "tengah".
+  // top gradient for "atas", full overlay for "tengah". v1.9.5: the
+  // scrim COLOR follows the text color — "hitam" text gets a white
+  // gradient (a black scrim behind black text defeats its purpose),
+  // "putih" (or missing) keeps the black one. Same opacities.
+  var scr = darkText ? "255,255,255" : "0,0,0";
   var scrim = "";
   var tzPos = "";
   var tzPad = "";
   if (vert === "atas") {
-    scrim = '<div class="topscrim" style="height:66%;background:linear-gradient(to bottom, rgba(0,0,0,' + a + ') 0%, rgba(0,0,0,' + aMid + ') 45%, rgba(0,0,0,0) 100%)"></div>';
+    scrim = '<div class="topscrim" style="height:66%;background:linear-gradient(to bottom, rgba(' + scr + ',' + a + ') 0%, rgba(' + scr + ',' + aMid + ') 45%, rgba(' + scr + ',0) 100%)"></div>';
     tzPos = "top:0;";
     tzPad = "padding:" + px(20) + "px " + px(48) + "px " + px(16) + "px;";
   } else if (vert === "tengah") {
-    scrim = '<div style="position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(0,0,0,' + a + ')"></div>';
+    scrim = '<div style="position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(' + scr + ',' + a + ')"></div>';
     tzPos = "top:0;bottom:0;";
     tzPad = "padding:" + px(16) + "px " + px(48) + "px " + px(16) + "px;";
   } else {
-    scrim = '<div class="botscrim" style="background:linear-gradient(to top, rgba(0,0,0,' + a + ') 0%, rgba(0,0,0,' + aMid + ') 45%, rgba(0,0,0,0) 100%)"></div>';
+    scrim = '<div class="botscrim" style="background:linear-gradient(to top, rgba(' + scr + ',' + a + ') 0%, rgba(' + scr + ',' + aMid + ') 45%, rgba(' + scr + ',0) 100%)"></div>';
     tzPos = "bottom:0;";
     tzPad = "padding:" + px(16) + "px " + px(48) + "px " + (px(44) + 76) + "px;";
   }
