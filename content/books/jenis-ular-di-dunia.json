@@ -50,7 +50,7 @@
   "pages": [
     {
       "heading": "Kenalan dengan Ular",
-      "body": "Ular adalah hewan reptil, sama seperti kadal dan buaya. Tubuhnya panjang dan tidak punya kaki. Kulitnya tertutup sisik yang halus dan berkilau. Ada lebih dari 4.000 jenis ular di dunia. Ular hidup di hutan, padang rumput, gurun, dan laut — di mana-mana, kecuali di Antartika yang sangat dingin. Tahukah kamu? Ular tidak punya kelopak mata, jadi matanya selalu terbuka.",
+      "body": "Ular adalah hewan reptil, sama seperti kadal dan buaya. Tubuhnya panjang dan tidak punya kaki. Kulitnya tertutup sisik yang halus dan berkilau. Ada lebih dari 4.000 jenis ular di dunia. Ular hidup di hutan, padang rumput, gurun, dan laut — di mana-mana, kecuali di Antartika yang sangat dingin. Ular tidak punya kelopak mata, jadi matanya selalu terbuka.",
       "funFact": "Ular menelan makanannya utuh-utuh — ia tidak mengunyah seperti kita.",
       "image": "images/jenis-ular-di-dunia/page-1.webp",
       "layout": "gambar-penuh",
@@ -60,6 +60,7 @@
       "factOpacity": 62,
       "factSize": "kecil",
       "factPosition": "atas-kiri",
+      "textStyle": "overlay",
       "storyboard": {
         "sceneAction": "Ular hijau-cokelat yang ramah melingkar di dahan pohon di hutan.",
         "composition": "Establishing wide 4:5 ilustrasi warna cerah; hutan hijau yang luas, ular hijau-cokelat yang ramah melingkar di dahan pohon, langit cerah di belakang; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya tanah dan dedaunan bawah yang tenang. Zona teks: bawah.",
@@ -69,16 +70,17 @@
     },
     {
       "heading": "Ular Terkecil di Dunia",
-      "body": "Ular terkecil di dunia bernama ular benang Barbados. Panjangnya hanya sekitar 10 sentimeter, sebesar seutas spageti! Ular mungil ini hidup di Pulau Barbados. Ia bersembunyi di bawah daun dan batu. Makanannya adalah semut dan rayap kecil. Tahukah kamu? Ular kecil ini sering dikira cacing tanah karena tubuhnya sangat tipis.",
+      "body": "Ular terkecil di dunia bernama ular benang Barbados. Panjangnya hanya sekitar 10 sentimeter, sebesar seutas spageti! Ular mungil ini hidup di Pulau Barbados. Ia bersembunyi di bawah daun dan batu. Makanannya adalah semut dan rayap kecil. Ular kecil ini sering dikira cacing tanah karena tubuhnya sangat tipis.",
       "funFact": "Ular benang Barbados hanya bertelur satu butir setiap kali bertelur.",
       "image": "images/jenis-ular-di-dunia/page-2.webp",
       "layout": "gambar-penuh",
       "textZone": "atas-kiri",
       "separatorOpacity": 0,
       "textColor": "hitam",
-      "factOpacity": null,
+      "factOpacity": 100,
       "factSize": "kecil",
       "factPosition": "ikut-teks",
+      "textStyle": "sempit",
       "storyboard": {
         "sceneAction": "Ular benang Barbados yang sangat kecil merayap di atas daun hijau besar di samping semut kecil.",
         "composition": "Camouflage/hidden 4:5 ilustrasi warna cerah; daun hijau besar di hutan, ular benang Barbados yang sangat kecil dan tipis merayap di atas daun di samping semut kecil untuk perbandingan ukuran; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya dedaunan bawah yang tenang. Zona teks: atas-kiri.",
@@ -88,7 +90,7 @@
     },
     {
       "heading": "Sanca Kembang yang Panjang",
-      "body": "Sanca kembang adalah ular terpanjang di dunia. Ia bisa tumbuh sampai 7 meter, lebih panjang dari dua mobil yang dijejerkan. Sanca kembang tinggal di hutan Asia Tenggara, termasuk di Indonesia. Kulitnya berpola seperti jaring, itulah asal namanya. Sanca kembang tidak berbisa; ia memeluk mangsanya dengan erat. Tahukah kamu? Sanca kembang betina biasanya lebih besar daripada yang jantan.",
+      "body": "Sanca kembang adalah ular terpanjang di dunia. Ia bisa tumbuh sampai 7 meter, lebih panjang dari dua mobil yang dijejerkan. Sanca kembang tinggal di hutan Asia Tenggara, termasuk di Indonesia. Kulitnya berpola seperti jaring, itulah asal namanya. Sanca kembang tidak berbisa; ia memeluk mangsanya dengan erat. Sanca kembang betina biasanya lebih besar daripada yang jantan.",
       "funFact": "Sanca kembang adalah perenang yang hebat dan suka berenang di sungai.",
       "image": "images/jenis-ular-di-dunia/page-3.webp",
       "layout": "gambar-penuh",
@@ -97,7 +99,8 @@
       "textColor": "hitam",
       "factOpacity": null,
       "factSize": "kecil",
-      "factPosition": "atas-kiri",
+      "factPosition": "bawah-kanan",
+      "textStyle": "sempit",
       "storyboard": {
         "sceneAction": "Sanca kembang besar melingkar tenang di dahan pohon hutan Asia Tenggara.",
         "composition": "Head-focus three-quarter 4:5 ilustrasi warna cerah; sanca kembang besar dengan pola kulit seperti jaring berwarna kuning, hitam, dan cokelat melingkar tenang di dahan pohon, kepala dan pola jaring jadi fokus; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya tanah dan dedaunan bawah-kanan yang tenang. Zona teks: bawah-kanan.",
@@ -107,7 +110,7 @@
     },
     {
       "heading": "Anaconda yang Terberat",
-      "body": "Anaconda hijau adalah ular terberat di dunia. Beratnya bisa mencapai 250 kilogram, seberat tiga orang dewasa! Ia tinggal di sungai dan rawa hutan Amazon di Amerika Selatan. Anaconda suka berendam di air. Mata dan hidungnya terletak di atas kepala, jadi ia bisa mengintip sambil tubuhnya bersembunyi di dalam air. Tahukah kamu? Anaconda hijau tidak berbisa; ia menangkap mangsa dengan lilitan tubuhnya yang kuat.",
+      "body": "Anaconda hijau adalah ular terberat di dunia. Beratnya bisa mencapai 250 kilogram, seberat tiga orang dewasa! Ia tinggal di sungai dan rawa hutan Amazon di Amerika Selatan. Anaconda suka berendam di air. Mata dan hidungnya terletak di atas kepala, jadi ia bisa mengintip sambil tubuhnya bersembunyi di dalam air. Anaconda hijau tidak berbisa; ia menangkap mangsa dengan lilitan tubuhnya yang kuat.",
       "funFact": "Anaconda hijau bisa menahan napas di dalam air sampai sekitar 10 menit.",
       "image": "images/jenis-ular-di-dunia/page-4.webp",
       "layout": "gambar-penuh",
@@ -116,7 +119,8 @@
       "textColor": "hitam",
       "factOpacity": null,
       "factSize": "kecil",
-      "factPosition": "atas-kiri",
+      "factPosition": "bawah-kiri",
+      "textStyle": "sempit",
       "storyboard": {
         "sceneAction": "Anaconda hijau yang sangat besar berendam di sungai hutan Amazon, hanya mata dan hidungnya muncul di atas air.",
         "composition": "Wide environment 4:5 ilustrasi warna cerah; sungai hutan Amazon yang luas, anaconda hijau yang sangat besar dan gemuk berendam, hanya mata dan hidungnya muncul di atas permukaan air yang tenang; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air sungai bawah-kiri yang tenang. Zona teks: bawah-kiri.",
@@ -126,7 +130,7 @@
     },
     {
       "heading": "Raja Kobra yang Gagah",
-      "body": "King cobra adalah ular berbisa terpanjang di dunia. Panjangnya bisa mencapai 5,5 meter, setinggi dua orang dewasa! Ia hidup di hutan India sampai Asia Tenggara. King cobra paling suka makan ular lain. Ibu king cobra membuat sarang dari daun dan menjaga telurnya — hanya king cobra yang melakukan ini. Tahukah kamu? King cobra bisa mengangkat bagian depan tubuhnya sampai setinggi dada orang dewasa.",
+      "body": "King cobra adalah ular berbisa terpanjang di dunia. Panjangnya bisa mencapai 5,5 meter, setinggi dua orang dewasa! Ia hidup di hutan India sampai Asia Tenggara. King cobra paling suka makan ular lain. Ibu king cobra membuat sarang dari daun dan menjaga telurnya — hanya king cobra yang melakukan ini. King cobra bisa mengangkat bagian depan tubuhnya sampai setinggi dada orang dewasa.",
       "funFact": "Desis king cobra terdengar dalam seperti geraman — beda dari desis ular lain.",
       "image": "images/jenis-ular-di-dunia/page-5.webp",
       "layout": "gambar-penuh",
@@ -135,7 +139,8 @@
       "textColor": "hitam",
       "factOpacity": null,
       "factSize": "kecil",
-      "factPosition": "atas-kiri",
+      "factPosition": "bawah-kiri",
+      "textStyle": "sempit",
       "storyboard": {
         "sceneAction": "King cobra besar berwarna cokelat keemasan berdiri tegak dengan leher mengembang di tengah hutan.",
         "composition": "Action close-up 4:5 ilustrasi warna cerah, sudut dinamis; king cobra besar berwarna cokelat keemasan berdiri tegak dengan leher mengembang di tengah hutan, tubuh panjangnya tampil utuh di area aman, margin 10% semua tepi; seperempat bawah hanya tanah hutan bawah-kiri yang tenang. Zona teks: bawah-kiri.",
@@ -145,7 +150,7 @@
     },
     {
       "heading": "Ular Derik yang Berbunyi",
-      "body": "Ular derik tinggal di Amerika. Di ujung ekornya ada kerincing dari sisik yang saling mengait. Saat merasa bahaya, ular derik menggoyangkan ekornya dan berbunyi krek-krek-krek! Bunyi itu tanda peringatan: jangan mendekat! Ular derik punya lubang kecil di wajahnya yang bisa merasakan panas tubuh mangsa, bahkan dalam gelap. Tahukah kamu? Kerincing ular derik bertambah satu ruas setiap kali ia berganti kulit.",
+      "body": "Ular derik tinggal di Amerika. Di ujung ekornya ada kerincing dari sisik yang saling mengait. Saat merasa bahaya, ular derik menggoyangkan ekornya dan berbunyi krek-krek-krek! Bunyi itu tanda peringatan: jangan mendekat! Ular derik punya lubang kecil di wajahnya yang bisa merasakan panas tubuh mangsa, bahkan dalam gelap. Kerincing ular derik bertambah satu ruas setiap kali ia berganti kulit.",
       "funFact": "Bayi ular derik lahir dengan kerincing yang masih sangat kecil — baru satu ruas di ujung ekornya.",
       "image": "images/jenis-ular-di-dunia/page-6.webp",
       "layout": "gambar-penuh",
@@ -154,7 +159,8 @@
       "textColor": "hitam",
       "factOpacity": null,
       "factSize": "kecil",
-      "factPosition": "atas-kiri",
+      "factPosition": "bawah-kanan",
+      "textStyle": "sempit",
       "storyboard": {
         "sceneAction": "Ular derik cokelat berbintik di padang rumput Amerika, ekornya terangkat dengan kerincing di ujungnya.",
         "composition": "Head-focus three-quarter 4:5 ilustrasi warna cerah; ular derik cokelat berbintik di padang rumput Amerika, ekornya terangkat dengan kerincing di ujungnya, kepala dan kerincing jadi fokus; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya rumput bawah-kanan yang tenang. Zona teks: bawah-kanan.",
@@ -164,7 +170,7 @@
     },
     {
       "heading": "Ular Karang Warna-Warni",
-      "body": "Ular karang mudah dikenali dari warnanya. Tubuhnya bergaris merah, kuning, dan hitam yang terang. Ular karang berbisa dan tinggal di Amerika. Ia suka bersembunyi di bawah tanah dan daun kering. Warna cerahnya adalah peringatan bagi hewan lain: hati-hati, jangan diganggu! Tahukah kamu? Ada ular lain yang meniru warna ular karang supaya tampak berbahaya.",
+      "body": "Ular karang mudah dikenali dari warnanya. Tubuhnya bergaris merah, kuning, dan hitam yang terang. Ular karang berbisa dan tinggal di Amerika. Ia suka bersembunyi di bawah tanah dan daun kering. Warna cerahnya adalah peringatan bagi hewan lain: hati-hati, jangan diganggu! Ada ular lain yang meniru warna ular karang supaya tampak berbahaya.",
       "funFact": "Ular karang suka berburu pada malam hari dan bersembunyi di siang hari.",
       "image": "images/jenis-ular-di-dunia/page-7.webp",
       "layout": "gambar-penuh",
@@ -173,7 +179,8 @@
       "textColor": "hitam",
       "factOpacity": 43,
       "factSize": "kecil",
-      "factPosition": "ikut-teks",
+      "factPosition": "atas-kiri",
+      "textStyle": "overlay",
       "storyboard": {
         "sceneAction": "Ular karang kecil bergaris merah, kuning, dan hitam melingkar di atas daun-daun kering di lantai hutan.",
         "composition": "Camouflage/hidden 4:5 ilustrasi warna cerah; lantai hutan dengan daun-daun kering, ular karang kecil dengan garis merah, kuning, dan hitam yang terang melingkar di atas daun, hampir menyamar di antara dedaunan; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya dedaunan bawah yang tenang. Zona teks: atas-kiri.",
@@ -183,7 +190,7 @@
     },
     {
       "heading": "Boa yang Kuat Melilit",
-      "body": "Boa constrictor adalah ular besar dari Amerika Tengah dan Selatan. Ia tidak berbisa. Boa menangkap mangsa dengan cara melilitkan tubuhnya yang kuat. Kepala boa berbentuk seperti anak panah, dan bibirnya bisa merasakan panas. Boa yang sudah besar suka berjemur di pohon dan berenang di sungai. Tahukah kamu? Bayi boa tidak menetas dari telur — ibu boa melahirkan bayi ular yang sudah bisa bergerak sendiri.",
+      "body": "Boa constrictor adalah ular besar dari Amerika Tengah dan Selatan. Ia tidak berbisa. Boa menangkap mangsa dengan cara melilitkan tubuhnya yang kuat. Kepala boa berbentuk seperti anak panah, dan bibirnya bisa merasakan panas. Boa yang sudah besar suka berjemur di pohon dan berenang di sungai. Bayi boa tidak menetas dari telur — ibu boa melahirkan bayi ular yang sudah bisa bergerak sendiri.",
       "funFact": "Setelah makan besar, boa bisa kenyang berminggu-minggu tanpa makan lagi.",
       "image": "images/jenis-ular-di-dunia/page-8.webp",
       "layout": "gambar-penuh",
@@ -192,7 +199,8 @@
       "textColor": "putih",
       "factOpacity": 58,
       "factSize": "kecil",
-      "factPosition": "atas-kanan",
+      "factPosition": "bawah-kiri",
+      "textStyle": "sempit",
       "storyboard": {
         "sceneAction": "Boa constrictor besar berwarna cokelat dan krem melingkar santai di dahan pohon di hutan Amerika Tengah.",
         "composition": "Establishing wide 4:5 ilustrasi warna cerah; hutan Amerika Tengah yang luas, boa constrictor besar berwarna cokelat dan krem melingkar santai di dahan pohon, kepalanya berbentuk seperti anak panah; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya dedaunan dan tanah bawah-kiri yang tenang. Zona teks: bawah-kiri.",
@@ -202,7 +210,7 @@
     },
     {
       "heading": "Ular Laut yang Berenang",
-      "body": "Ular laut menghabiskan seluruh hidupnya di laut. Ia berenang dengan ekornya yang pipih seperti dayung. Ular laut tinggal di laut hangat di sekitar Asia dan Australia. Ia berburu ikan kecil dan makan di dalam air. Ular laut jarang sekali naik ke darat. Tahukah kamu? Ular laut tidak pernah minum air laut — ia minum air hujan yang menggenang di permukaan laut.",
+      "body": "Ular laut menghabiskan seluruh hidupnya di laut. Ia berenang dengan ekornya yang pipih seperti dayung. Ular laut tinggal di laut hangat di sekitar Asia dan Australia. Ia berburu ikan kecil dan makan di dalam air. Ular laut jarang sekali naik ke darat. Ular laut tidak pernah minum air laut — ia minum air hujan yang menggenang di permukaan laut.",
       "funFact": "Ular laut bernapas dengan paru-paru seperti kita, jadi ia harus naik ke permukaan untuk mengambil udara.",
       "image": "images/jenis-ular-di-dunia/page-9.webp",
       "layout": "gambar-penuh",
@@ -211,7 +219,8 @@
       "textColor": "hitam",
       "factOpacity": 48,
       "factSize": "kecil",
-      "factPosition": "atas-kiri",
+      "factPosition": "bawah-kiri",
+      "textStyle": "overlay",
       "storyboard": {
         "sceneAction": "Ular laut biru-hitam berenang anggun di air laut biru yang jernih dengan ekor pipih seperti dayung.",
         "composition": "Wide environment 4:5 ilustrasi warna cerah; laut biru yang luas dan jernih, ular laut biru-hitam berenang anggun dengan ekor pipih seperti dayung, ikan-ikan kecil di kejauhan; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air laut bawah yang tenang. Zona teks: bawah-kiri.",
@@ -221,7 +230,7 @@
     },
     {
       "heading": "Ular yang Berganti Kulit",
-      "body": "Ular tidak punya telinga luar, tapi ia bisa merasakan getaran tanah. Lidahnya yang bercabang menjulur untuk menangkap bau di udara. Bau itu dibawa ke organ khusus di langit-langit mulutnya. Kulit ular tidak bisa meregang, jadi ular berganti kulit beberapa kali setahun. Tahukah kamu? Kebanyakan ular itu pemalu — mereka lebih suka bersembunyi daripada bertemu manusia. Kalau melihat ular, lihatlah dari jauh dan jangan diganggu.",
+      "body": "Ular tidak punya telinga luar, tapi ia bisa merasakan getaran tanah. Lidahnya yang bercabang menjulur untuk menangkap bau di udara. Bau itu dibawa ke organ khusus di langit-langit mulutnya. Kulit ular tidak bisa meregang, jadi ular berganti kulit beberapa kali setahun. Kebanyakan ular itu pemalu — mereka lebih suka bersembunyi daripada bertemu manusia. Kalau melihat ular, lihatlah dari jauh dan jangan diganggu.",
       "funFact": "Sebelum berganti kulit, mata ular tampak keruh seperti berkabut — penutup matanya ikut berganti juga.",
       "image": "images/jenis-ular-di-dunia/page-10.webp",
       "layout": "gambar-penuh",
@@ -230,7 +239,8 @@
       "textColor": "hitam",
       "factOpacity": null,
       "factSize": "kecil",
-      "factPosition": "atas-kiri",
+      "factPosition": "bawah-kiri",
+      "textStyle": "sempit",
       "storyboard": {
         "sceneAction": "Ular hijau merayap keluar dari kulit lamanya yang tipis dan mengilap di atas batu di hutan, lidah bercabangnya menjulur.",
         "composition": "Action close-up 4:5 ilustrasi warna cerah, sudut dinamis; seekor ular hijau merayap keluar dari kulit lamanya yang tipis dan mengilap di atas batu di hutan, lidah bercabangnya menjulur; ular utuh di area aman, margin 10% semua tepi; seperempat bawah hanya tanah dan batu bawah-kiri yang tenang. Zona teks: bawah-kiri.",

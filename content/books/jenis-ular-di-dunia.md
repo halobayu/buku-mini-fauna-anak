@@ -10,7 +10,7 @@ _Topik: Jenis ular di dunia · Kategori: fauna · Gaya gambar: ilustrasi_
 
 ![Kenalan dengan Ular](../images/jenis-ular-di-dunia/page-1.webp)
 
-Ular adalah hewan reptil, sama seperti kadal dan buaya. Tubuhnya panjang dan tidak punya kaki. Kulitnya tertutup sisik yang halus dan berkilau. Ada lebih dari 4.000 jenis ular di dunia. Ular hidup di hutan, padang rumput, gurun, dan laut — di mana-mana, kecuali di Antartika yang sangat dingin. Tahukah kamu? Ular tidak punya kelopak mata, jadi matanya selalu terbuka.
+Ular adalah hewan reptil, sama seperti kadal dan buaya. Tubuhnya panjang dan tidak punya kaki. Kulitnya tertutup sisik yang halus dan berkilau. Ada lebih dari 4.000 jenis ular di dunia. Ular hidup di hutan, padang rumput, gurun, dan laut — di mana-mana, kecuali di Antartika yang sangat dingin. Ular tidak punya kelopak mata, jadi matanya selalu terbuka.
 
 > **Tahukah Kamu?** Ular menelan makanannya utuh-utuh — ia tidak mengunyah seperti kita.
 
@@ -18,7 +18,7 @@ Ular adalah hewan reptil, sama seperti kadal dan buaya. Tubuhnya panjang dan tid
 
 ![Ular Terkecil di Dunia](../images/jenis-ular-di-dunia/page-2.webp)
 
-Ular terkecil di dunia bernama ular benang Barbados. Panjangnya hanya sekitar 10 sentimeter, sebesar seutas spageti! Ular mungil ini hidup di Pulau Barbados. Ia bersembunyi di bawah daun dan batu. Makanannya adalah semut dan rayap kecil. Tahukah kamu? Ular kecil ini sering dikira cacing tanah karena tubuhnya sangat tipis.
+Ular terkecil di dunia bernama ular benang Barbados. Panjangnya hanya sekitar 10 sentimeter, sebesar seutas spageti! Ular mungil ini hidup di Pulau Barbados. Ia bersembunyi di bawah daun dan batu. Makanannya adalah semut dan rayap kecil. Ular kecil ini sering dikira cacing tanah karena tubuhnya sangat tipis.
 
 > **Tahukah Kamu?** Ular benang Barbados hanya bertelur satu butir setiap kali bertelur.
 
@@ -26,7 +26,7 @@ Ular terkecil di dunia bernama ular benang Barbados. Panjangnya hanya sekitar 10
 
 ![Sanca Kembang yang Panjang](../images/jenis-ular-di-dunia/page-3.webp)
 
-Sanca kembang adalah ular terpanjang di dunia. Ia bisa tumbuh sampai 7 meter, lebih panjang dari dua mobil yang dijejerkan. Sanca kembang tinggal di hutan Asia Tenggara, termasuk di Indonesia. Kulitnya berpola seperti jaring, itulah asal namanya. Sanca kembang tidak berbisa; ia memeluk mangsanya dengan erat. Tahukah kamu? Sanca kembang betina biasanya lebih besar daripada yang jantan.
+Sanca kembang adalah ular terpanjang di dunia. Ia bisa tumbuh sampai 7 meter, lebih panjang dari dua mobil yang dijejerkan. Sanca kembang tinggal di hutan Asia Tenggara, termasuk di Indonesia. Kulitnya berpola seperti jaring, itulah asal namanya. Sanca kembang tidak berbisa; ia memeluk mangsanya dengan erat. Sanca kembang betina biasanya lebih besar daripada yang jantan.
 
 > **Tahukah Kamu?** Sanca kembang adalah perenang yang hebat dan suka berenang di sungai.
 
@@ -34,7 +34,7 @@ Sanca kembang adalah ular terpanjang di dunia. Ia bisa tumbuh sampai 7 meter, le
 
 ![Anaconda yang Terberat](../images/jenis-ular-di-dunia/page-4.webp)
 
-Anaconda hijau adalah ular terberat di dunia. Beratnya bisa mencapai 250 kilogram, seberat tiga orang dewasa! Ia tinggal di sungai dan rawa hutan Amazon di Amerika Selatan. Anaconda suka berendam di air. Mata dan hidungnya terletak di atas kepala, jadi ia bisa mengintip sambil tubuhnya bersembunyi di dalam air. Tahukah kamu? Anaconda hijau tidak berbisa; ia menangkap mangsa dengan lilitan tubuhnya yang kuat.
+Anaconda hijau adalah ular terberat di dunia. Beratnya bisa mencapai 250 kilogram, seberat tiga orang dewasa! Ia tinggal di sungai dan rawa hutan Amazon di Amerika Selatan. Anaconda suka berendam di air. Mata dan hidungnya terletak di atas kepala, jadi ia bisa mengintip sambil tubuhnya bersembunyi di dalam air. Anaconda hijau tidak berbisa; ia menangkap mangsa dengan lilitan tubuhnya yang kuat.
 
 > **Tahukah Kamu?** Anaconda hijau bisa menahan napas di dalam air sampai sekitar 10 menit.
 
@@ -42,7 +42,7 @@ Anaconda hijau adalah ular terberat di dunia. Beratnya bisa mencapai 250 kilogra
 
 ![Raja Kobra yang Gagah](../images/jenis-ular-di-dunia/page-5.webp)
 
-King cobra adalah ular berbisa terpanjang di dunia. Panjangnya bisa mencapai 5,5 meter, setinggi dua orang dewasa! Ia hidup di hutan India sampai Asia Tenggara. King cobra paling suka makan ular lain. Ibu king cobra membuat sarang dari daun dan menjaga telurnya — hanya king cobra yang melakukan ini. Tahukah kamu? King cobra bisa mengangkat bagian depan tubuhnya sampai setinggi dada orang dewasa.
+King cobra adalah ular berbisa terpanjang di dunia. Panjangnya bisa mencapai 5,5 meter, setinggi dua orang dewasa! Ia hidup di hutan India sampai Asia Tenggara. King cobra paling suka makan ular lain. Ibu king cobra membuat sarang dari daun dan menjaga telurnya — hanya king cobra yang melakukan ini. King cobra bisa mengangkat bagian depan tubuhnya sampai setinggi dada orang dewasa.
 
 > **Tahukah Kamu?** Desis king cobra terdengar dalam seperti geraman — beda dari desis ular lain.
 
@@ -50,7 +50,7 @@ King cobra adalah ular berbisa terpanjang di dunia. Panjangnya bisa mencapai 5,5
 
 ![Ular Derik yang Berbunyi](../images/jenis-ular-di-dunia/page-6.webp)
 
-Ular derik tinggal di Amerika. Di ujung ekornya ada kerincing dari sisik yang saling mengait. Saat merasa bahaya, ular derik menggoyangkan ekornya dan berbunyi krek-krek-krek! Bunyi itu tanda peringatan: jangan mendekat! Ular derik punya lubang kecil di wajahnya yang bisa merasakan panas tubuh mangsa, bahkan dalam gelap. Tahukah kamu? Kerincing ular derik bertambah satu ruas setiap kali ia berganti kulit.
+Ular derik tinggal di Amerika. Di ujung ekornya ada kerincing dari sisik yang saling mengait. Saat merasa bahaya, ular derik menggoyangkan ekornya dan berbunyi krek-krek-krek! Bunyi itu tanda peringatan: jangan mendekat! Ular derik punya lubang kecil di wajahnya yang bisa merasakan panas tubuh mangsa, bahkan dalam gelap. Kerincing ular derik bertambah satu ruas setiap kali ia berganti kulit.
 
 > **Tahukah Kamu?** Bayi ular derik lahir dengan kerincing yang masih sangat kecil — baru satu ruas di ujung ekornya.
 
@@ -58,7 +58,7 @@ Ular derik tinggal di Amerika. Di ujung ekornya ada kerincing dari sisik yang sa
 
 ![Ular Karang Warna-Warni](../images/jenis-ular-di-dunia/page-7.webp)
 
-Ular karang mudah dikenali dari warnanya. Tubuhnya bergaris merah, kuning, dan hitam yang terang. Ular karang berbisa dan tinggal di Amerika. Ia suka bersembunyi di bawah tanah dan daun kering. Warna cerahnya adalah peringatan bagi hewan lain: hati-hati, jangan diganggu! Tahukah kamu? Ada ular lain yang meniru warna ular karang supaya tampak berbahaya.
+Ular karang mudah dikenali dari warnanya. Tubuhnya bergaris merah, kuning, dan hitam yang terang. Ular karang berbisa dan tinggal di Amerika. Ia suka bersembunyi di bawah tanah dan daun kering. Warna cerahnya adalah peringatan bagi hewan lain: hati-hati, jangan diganggu! Ada ular lain yang meniru warna ular karang supaya tampak berbahaya.
 
 > **Tahukah Kamu?** Ular karang suka berburu pada malam hari dan bersembunyi di siang hari.
 
@@ -66,7 +66,7 @@ Ular karang mudah dikenali dari warnanya. Tubuhnya bergaris merah, kuning, dan h
 
 ![Boa yang Kuat Melilit](../images/jenis-ular-di-dunia/page-8.webp)
 
-Boa constrictor adalah ular besar dari Amerika Tengah dan Selatan. Ia tidak berbisa. Boa menangkap mangsa dengan cara melilitkan tubuhnya yang kuat. Kepala boa berbentuk seperti anak panah, dan bibirnya bisa merasakan panas. Boa yang sudah besar suka berjemur di pohon dan berenang di sungai. Tahukah kamu? Bayi boa tidak menetas dari telur — ibu boa melahirkan bayi ular yang sudah bisa bergerak sendiri.
+Boa constrictor adalah ular besar dari Amerika Tengah dan Selatan. Ia tidak berbisa. Boa menangkap mangsa dengan cara melilitkan tubuhnya yang kuat. Kepala boa berbentuk seperti anak panah, dan bibirnya bisa merasakan panas. Boa yang sudah besar suka berjemur di pohon dan berenang di sungai. Bayi boa tidak menetas dari telur — ibu boa melahirkan bayi ular yang sudah bisa bergerak sendiri.
 
 > **Tahukah Kamu?** Setelah makan besar, boa bisa kenyang berminggu-minggu tanpa makan lagi.
 
@@ -74,7 +74,7 @@ Boa constrictor adalah ular besar dari Amerika Tengah dan Selatan. Ia tidak berb
 
 ![Ular Laut yang Berenang](../images/jenis-ular-di-dunia/page-9.webp)
 
-Ular laut menghabiskan seluruh hidupnya di laut. Ia berenang dengan ekornya yang pipih seperti dayung. Ular laut tinggal di laut hangat di sekitar Asia dan Australia. Ia berburu ikan kecil dan makan di dalam air. Ular laut jarang sekali naik ke darat. Tahukah kamu? Ular laut tidak pernah minum air laut — ia minum air hujan yang menggenang di permukaan laut.
+Ular laut menghabiskan seluruh hidupnya di laut. Ia berenang dengan ekornya yang pipih seperti dayung. Ular laut tinggal di laut hangat di sekitar Asia dan Australia. Ia berburu ikan kecil dan makan di dalam air. Ular laut jarang sekali naik ke darat. Ular laut tidak pernah minum air laut — ia minum air hujan yang menggenang di permukaan laut.
 
 > **Tahukah Kamu?** Ular laut bernapas dengan paru-paru seperti kita, jadi ia harus naik ke permukaan untuk mengambil udara.
 
@@ -82,7 +82,7 @@ Ular laut menghabiskan seluruh hidupnya di laut. Ia berenang dengan ekornya yang
 
 ![Ular yang Berganti Kulit](../images/jenis-ular-di-dunia/page-10.webp)
 
-Ular tidak punya telinga luar, tapi ia bisa merasakan getaran tanah. Lidahnya yang bercabang menjulur untuk menangkap bau di udara. Bau itu dibawa ke organ khusus di langit-langit mulutnya. Kulit ular tidak bisa meregang, jadi ular berganti kulit beberapa kali setahun. Tahukah kamu? Kebanyakan ular itu pemalu — mereka lebih suka bersembunyi daripada bertemu manusia. Kalau melihat ular, lihatlah dari jauh dan jangan diganggu.
+Ular tidak punya telinga luar, tapi ia bisa merasakan getaran tanah. Lidahnya yang bercabang menjulur untuk menangkap bau di udara. Bau itu dibawa ke organ khusus di langit-langit mulutnya. Kulit ular tidak bisa meregang, jadi ular berganti kulit beberapa kali setahun. Kebanyakan ular itu pemalu — mereka lebih suka bersembunyi daripada bertemu manusia. Kalau melihat ular, lihatlah dari jauh dan jangan diganggu.
 
 > **Tahukah Kamu?** Sebelum berganti kulit, mata ular tampak keruh seperti berkabut — penutup matanya ikut berganti juga.
 
