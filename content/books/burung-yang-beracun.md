@@ -28,7 +28,7 @@ Burung itu bernama pitohui. Racunnya ada di kulit dan bulunya. Kalau disentuh, t
 
 Pitohui tidak membuat racunnya sendiri. Ia makan kumbang kecil yang beracun. Racun kumbang itu lalu pindah ke bulu dan kulit pitohui.
 
-> **Tahukah Kamu?** Katak panah beracun yang dipelihara di penangkaran tidak punya racun, karena makanannya tidak mengandung racun.
+> **Tahukah Kamu?** Katak panah beracun yang dipelihara orang dan diberi makan biasa ternyata tidak beracun — buktinya, racun itu datang dari makanan, bukan dibuat sendiri oleh tubuhnya.
 
 ## 4. Warna Peringatan
 
@@ -36,7 +36,7 @@ Pitohui tidak membuat racunnya sendiri. Ia makan kumbang kecil yang beracun. Rac
 
 Warna pitohui merah dan hitam yang terang seperti tanda peringatan. Warna itu berkata, "Awas, jangan makan aku!" Pemangsa pun belajar menjauh.
 
-> **Tahukah Kamu?** Burung pitohui lain yang warnanya mirip juga beracun, jadi pemangsa belajar menghindari keduanya sekaligus.
+> **Tahukah Kamu?** Beberapa jenis pitohui punya warna merah-hitam yang sama dan semuanya beracun, jadi pemangsa cukup belajar sekali untuk menghindari semuanya.
 
 ## 5. Ifrita si Topi Biru
 
