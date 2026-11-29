@@ -87,8 +87,19 @@
       "subtitle": "Ayo berkenalan dengan ular berbisa bersama Banu, dan belajar cara aman saat bertemu mereka!",
       "title": "Banu dan Ular Berbisa",
       "topic": "Ular ular berbisa"
+    },
+    {
+      "category": "fauna",
+      "cover": "images/burung-yang-beracun/cover.webp",
+      "file": "books/burung-yang-beracun.json",
+      "id": "burung-yang-beracun",
+      "pageCount": 10,
+      "style": "pensil",
+      "subtitle": "Ayo berkenalan dengan burung-burung beracun bersama Banu, dan belajar kenapa warna cantik mereka itu tanda peringatan!",
+      "title": "Banu dan Burung yang Beracun",
+      "topic": "Burung yang Beracun"
     }
   ],
-  "contentVersion": 20,
-  "generatedAt": "2026-11-28T15:38:44.000Z"
+  "contentVersion": 21,
+  "generatedAt": "2026-11-29T13:07:34.000Z"
 }
