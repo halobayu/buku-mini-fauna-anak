@@ -774,6 +774,25 @@ function spreadHtml(p, pi, t) {
 // layout, so it renders as overlay.
 // (Content v19/v20 carries all of these per-page fields from the
 // Space drafts, so the defaults above only apply to older books.)
+// v1.9.7 rev. 2 (aturan baru 29 Nov, Bayu: "Minimal 50%, jarak ngikutin
+// persentase"): persentase mengatur JARAK leleh gradien, bukan cuma
+// redupnya. sep 0 = mati (tidak ada scrim sama sekali); di atas 0,
+// puncak = max(sep/100, 0.50) supaya teks tetap terpisah dari gambar,
+// dan titik fade = 76% x sep/100 (20% -> fade di ~15%, halo pendek
+// rapat di sekitar teks; 100% -> fade di 76% seperti sebelumnya).
+// Color follows the text color (black text -> white overlay, white
+// text -> black overlay). Corner zones shift the ellipse center
+// (26%/74% x, 20%/80% y), matching the Space.
+function meltScrim(zone, scr, sep) {
+  var s = Math.max(0, Math.min(100, sep || 0));
+  if (s <= 0) return "";
+  var peak = Math.max(s / 100, 0.5);
+  var fade = Math.round(76 * s / 100 * 10) / 10;
+  var z = String(zone || "bawah").toLowerCase();
+  var cx = z.indexOf("kiri") >= 0 ? 26 : z.indexOf("kanan") >= 0 ? 74 : 50;
+  var cy = z.indexOf("atas") >= 0 ? 20 : z.indexOf("bawah") >= 0 ? 80 : 50;
+  return '<div style="position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at ' + cx + '% ' + cy + '%, rgba(' + scr + ',' + peak + ') 0%, rgba(' + scr + ',0) ' + fade + '%)"></div>';
+}
 function portraitHtml(p, pi, t) {
   // Same de-dup as spreadHtml: the label already says
   // "Tahukah Kamu?", so strip those words from the JSON fact.
@@ -785,8 +804,13 @@ function portraitHtml(p, pi, t) {
   var horiz = zp[1] === "kiri" ? "kiri" : zp[1] === "kanan" ? "kanan" : "tengah";
   var sep = (p.separatorOpacity === undefined || p.separatorOpacity === null)
     ? 55 : Math.max(0, Math.min(100, p.separatorOpacity));
-  var a = sep / 100;
+  // v1.9.7 rev. 2: puncak mengikuti floor 50% (sep 0 = mati, tidak ada
+  // scrim sama sekali); aMid = setengah puncak seperti sebelumnya.
+  var a = sep <= 0 ? 0 : Math.max(sep / 100, 0.5);
   var aMid = Math.round(a * 0.5 * 100) / 100;
+  // Tinggi pita atas/bawah mengikuti persentase (100% = 66% seperti
+  // dulu; 20% = ~13%, pita pendek rapat di zona teks).
+  var bandH = Math.round(66 * sep / 100 * 10) / 10;
   var align = horiz === "kiri" ? "flex-start" : horiz === "kanan" ? "flex-end" : "center";
   var talign = horiz === "kiri" ? "left" : horiz === "kanan" ? "right" : "center";
   // v1.9.4: the body honors the Space text color, and the fact box
@@ -801,8 +825,7 @@ function portraitHtml(p, pi, t) {
   // panel), tapi kolomnya sempit, padet kayak buku cetak (foto
   // referensi Bayu). Posisi kolom + rata teks ngikutin zona teks
   // halaman (zona tengah → rata tengah kayak buku cetak), bukan
-  // selalu tengah. Scrim tetap dilewati di mode ini ("ga ada overlay
-  // nya untuk text"). Field: textStyle "overlay" (default) atau
+  // selalu tengah. v1.9.7: mode ini kini punya overlay seamless — meltScrim radial di belakang kolom (Bayu 29 Nov: "Kolom sempit saya minta overlay seamless"), tetap tanpa panel/kotak. Field: textStyle "overlay" (default) atau
   // "sempit", dari Space draft. max-width 67% dari container =
   // ~60% lebar halaman.
   var narrowText = String(p.textStyle || "overlay").toLowerCase() === "sempit";
@@ -836,28 +859,31 @@ function portraitHtml(p, pi, t) {
       + '<span style="font-weight:800;color:#8a6410">TAHUKAH KAMU?</span><br>' + esc(fact) + '</p>';
   }
   // The scrim follows the zone's side: bottom gradient for "bawah",
-  // top gradient for "atas", full overlay for "tengah". v1.9.5: the
+  // top gradient for "atas", radial meltScrim for "tengah" (v1.9.7). v1.9.5: the
   // scrim COLOR follows the text color — "hitam" text gets a white
   // gradient (a black scrim behind black text defeats its purpose),
-  // "putih" (or missing) keeps the black one. Same opacities.
+  // "putih" (or missing) keeps the black one. v1.9.7 rev. 2: peak
+  // follows the 50% floor, band height + melt fade follow sep, and
+  // sep 0 means NO scrim div at all.
   var scr = darkText ? "255,255,255" : "0,0,0";
   var scrim = "";
   var tzPos = "";
   var tzPad = "";
   if (vert === "atas") {
-    scrim = '<div class="topscrim" style="height:66%;background:linear-gradient(to bottom, rgba(' + scr + ',' + a + ') 0%, rgba(' + scr + ',' + aMid + ') 45%, rgba(' + scr + ',0) 100%)"></div>';
+    scrim = '<div class="topscrim" style="height:' + bandH + '%;background:linear-gradient(to bottom, rgba(' + scr + ',' + a + ') 0%, rgba(' + scr + ',' + aMid + ') 45%, rgba(' + scr + ',0) 100%)"></div>';
     tzPos = "top:0;";
     tzPad = "padding:" + px(20) + "px " + px(48) + "px " + px(16) + "px;";
   } else if (vert === "tengah") {
-    scrim = '<div style="position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(' + scr + ',' + a + ')"></div>';
+    scrim = meltScrim(zone, scr, sep); // v1.9.7: radial melt, not a flat full-page veil.
     tzPos = "top:0;bottom:0;";
     tzPad = "padding:" + px(16) + "px " + px(48) + "px " + px(16) + "px;";
   } else {
-    scrim = '<div class="botscrim" style="background:linear-gradient(to top, rgba(' + scr + ',' + a + ') 0%, rgba(' + scr + ',' + aMid + ') 45%, rgba(' + scr + ',0) 100%)"></div>';
+    scrim = '<div class="botscrim" style="height:' + bandH + '%;background:linear-gradient(to top, rgba(' + scr + ',' + a + ') 0%, rgba(' + scr + ',' + aMid + ') 45%, rgba(' + scr + ',0) 100%)"></div>';
     tzPos = "bottom:0;";
     tzPad = "padding:" + px(16) + "px " + px(48) + "px " + (px(44) + 76) + "px;";
   }
-  if (narrowText) scrim = ""; // v1.9.6: no overlay/scrim in narrow-column mode.
+  if (narrowText) scrim = meltScrim(zone, scr, sep); // v1.9.7: seamless radial halo behind the narrow column (same meltScrim as the Space); no panel/box.
+  if (sep <= 0) scrim = ""; // v1.9.7 rev. 2: sep 0 = no scrim div at all.
   var tzJustify = vert === "atas" ? "flex-start" : vert === "tengah" ? "center" : "flex-end";
   // Independent fact position: the same 8 positions as the text zone.
   var factBox = "";
