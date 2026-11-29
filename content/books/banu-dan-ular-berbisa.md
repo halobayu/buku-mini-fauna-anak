@@ -42,7 +42,7 @@ Ini ular kobra Jawa. Saat merasa terancam, kobra melebarkan lehernya seperti kip
 
 ![Raja Kobra Membuat Sarang](../images/banu-dan-ular-berbisa/page-5.webp)
 
-Raja kobra adalah ular berbisa terpanjang di dunia. Panjangnya bisa 3 sampai 4 meter, bahkan ada yang hampir 6 meter! Makanannya ular lain. Tahukah kamu? Raja kobra satu-satunya ular yang membuat sarang dari daun untuk telurnya, lalu menjaganya.
+Raja kobra adalah ular berbisa terpanjang di dunia. Panjangnya bisa 3 sampai 4 meter, bahkan ada yang hampir 6 meter! Makanannya ular lain. Raja kobra satu-satunya ular yang membuat sarang dari daun untuk telurnya, lalu menjaganya.
 
 > **Tahukah Kamu?** Nama ilmiah raja kobra artinya 'pemakan ular'!
 
