@@ -1,0 +1,135 @@
+{
+  "category": "sehari-hari",
+  "characterAnchor": "Banu: 7-year-old Indonesian boy, light tan skin, spiky short black hair, large dark brown eyes, small nose, friendly smile. Wearing a bright blue short-sleeve T-shirt with a colourful monster Bowser print drawn by a child (orange circle background with a green-yellow monster, as in the reference sheet), dark charcoal-grey knee-length shorts, and barefoot indoors (no sandals or shoes inside the house). Ibu: woman in her late 30s, light tan skin (same as Banu), beige hijab, large dark brown eyes, gentle smile. Wearing a long-sleeve grey top, blue jeans, barefoot indoors.",
+  "cover": "images/ayo-bantu-ibu/cover.webp",
+  "format": "comic",
+  "id": "ayo-bantu-ibu",
+  "imageGuide": "Komik 6 halaman format potret 2:3, gaya kartun. Banu, anak 7 tahun, kaos biru cerah bergambar monster, celana pendek abu-abu gelap, tanpa sandal di dalam rumah. Ibu, wanita dewasa akhir 30-an, hijab beige, atasan abu-abu lengan panjang, celana jeans biru, tanpa sandal di dalam rumah — Ibu JELAS lebih besar dan lebih tinggi dari Banu. Judul, balon kata, dan caption sudah menyatu di dalam gambar tiap halaman. Panel tanpa Banu fokus ke objek yang dijelaskan, balon kata di panel itu memakai SATU ekor yang keluar menembus bingkai panel. Kalau ada dua tokoh dalam satu panel, ekor balon kata harus mengarah JELAS ke mulut tokoh yang berbicara. Banu memakai vacuum cleaner portable kecil model stick untuk membersihkan lantai.",
+  "pages": [
+    {
+      "body": "Ibu sibuk sekali. Aku mau bantu, Bu! Boleh! Kita mulai dari kamarmu, ya?",
+      "factOpacity": null,
+      "factPosition": "bawah-kiri",
+      "factSize": "kecil",
+      "funFact": null,
+      "heading": "Pagi yang Sibuk",
+      "image": "images/ayo-bantu-ibu/page-1.webp",
+      "layout": "gambar-penuh",
+      "separatorOpacity": 55,
+      "storyboard": {
+        "composition": "Komik 2 panel vertikal potret 2:3, panel 1 pagi di ruang keluarga, Ibu membawa keranjang cucian dan Banu duduk di sofa; panel 2 Ibu menunjuk ke arah kamar Banu, Banu berdiri dengan semangat di ambang pintu kamar.",
+        "continuity": "Banu v2 dan Ibu v2 yang sama dipakai di semua halaman: Banu kaos biru monster, celana abu-abu gelap, tanpa sandal (kaki telanjang di dalam rumah); Ibu hijab beige, atasan abu-abu lengan panjang, celana jeans biru, tanpa sandal; Ibu JELAS lebih besar dan lebih tinggi dari Banu. Panel 2: Ibu di depan, lebih dekat ke kamera; Banu kecil di ambang pintu kamar di latar belakang.",
+        "emotion": "penasaran dan semangat",
+        "sceneAction": "Pagi hari di ruang keluarga yang hangat. Ibu membawa keranjang cucian dan terlihat sibuk, sedangkan Banu duduk di sofa sambil melihat Ibu dengan wajah penasaran; lalu Ibu tersenyum hangat ke arah Banu dan menunjuk ke arah kamar Banu, Banu berdiri dengan semangat."
+      },
+      "textColor": "hitam",
+      "textStyle": "sempit",
+      "textZone": "bawah"
+    },
+    {
+      "body": "Selimut dilipat, bantal dirapikan. Beres! Wah, tempat tidurmu rapi sekali!",
+      "factOpacity": null,
+      "factPosition": "bawah-kiri",
+      "factSize": "kecil",
+      "funFact": null,
+      "heading": "Tempat Tidur Rapi",
+      "image": "images/ayo-bantu-ibu/page-2.webp",
+      "layout": "gambar-penuh",
+      "separatorOpacity": 55,
+      "storyboard": {
+        "composition": "Komik 2 panel vertikal potret 2:3, panel 1 Banu melipat selimut dan merapikan bantal di tempat tidurnya; panel 2 Ibu di pintu kamar mengacungkan jempol, Banu tersenyum bangga di samping tempat tidur yang rapi.",
+        "continuity": "Banu v2 dan Ibu v2 yang sama dipakai di semua halaman: Banu kaos biru monster, celana abu-abu gelap, tanpa sandal (kaki telanjang di dalam rumah); Ibu hijab beige, atasan abu-abu lengan panjang, celana jeans biru, tanpa sandal; Ibu JELAS lebih besar dan lebih tinggi dari Banu.",
+        "emotion": "bangga",
+        "sceneAction": "Di kamar Banu, Banu melipat selimut dan merapikan bantal di tempat tidurnya sambil tersenyum bangga; lalu Ibu berdiri di pintu kamar sambil mengacungkan jempol, Banu tersenyum bangga di samping tempat tidur yang sudah rapi."
+      },
+      "textColor": "hitam",
+      "textStyle": "sempit",
+      "textZone": "bawah"
+    },
+    {
+      "body": "Mobil masuk kotak, boneka masuk kotak! Lihat, kamarku bersih dan rapi!",
+      "factOpacity": null,
+      "factPosition": "bawah-kiri",
+      "factSize": "kecil",
+      "funFact": null,
+      "heading": "Mainan Kembali ke Kotak",
+      "image": "images/ayo-bantu-ibu/page-3.webp",
+      "layout": "gambar-penuh",
+      "separatorOpacity": 55,
+      "storyboard": {
+        "composition": "Komik 2 panel vertikal potret 2:3, panel 1 Banu jongkok memasukkan mobil-mobilan dan boneka ke kotak mainan; panel 2 close-up kotak mainan yang sudah tertutup rapi tanpa Banu.",
+        "continuity": "Banu v2 dan Ibu v2 yang sama dipakai di semua halaman: Banu kaos biru monster, celana abu-abu gelap, tanpa sandal (kaki telanjang di dalam rumah); Ibu hijab beige, atasan abu-abu lengan panjang, celana jeans biru, tanpa sandal; Ibu JELAS lebih besar dan lebih tinggi dari Banu.",
+        "emotion": "gembira dan rapi",
+        "sceneAction": "Di kamar Banu, Banu jongkok sambil memasukkan mobil-mobilan dan boneka ke dalam kotak mainan yang besar; lalu close-up kotak mainan yang sudah tertutup rapi dan rak buku yang tersusun rapi, lantai kamar bersih tanpa mainan berserakan."
+      },
+      "textColor": "hitam",
+      "textStyle": "sempit",
+      "textZone": "bawah"
+    },
+    {
+      "body": "Wusss! Debunya kesedot semua! Lantainya bersih sekali. Hebat, Banu!",
+      "factOpacity": null,
+      "factPosition": "bawah-kiri",
+      "factSize": "kecil",
+      "funFact": null,
+      "heading": "Vacuum Sampai Bersih",
+      "image": "images/ayo-bantu-ibu/page-4.webp",
+      "layout": "gambar-penuh",
+      "separatorOpacity": 55,
+      "storyboard": {
+        "composition": "Komik 2 panel vertikal potret 2:3, panel 1 Banu memegang vacuum cleaner portable kecil model stick dan membersihkan lantai; panel 2 close-up lantai ruang keluarga yang bersih dan berkilau tanpa Banu.",
+        "continuity": "Banu v2 dan Ibu v2 yang sama dipakai di semua halaman: Banu kaos biru monster, celana abu-abu gelap, tanpa sandal (kaki telanjang di dalam rumah); Ibu hijab beige, atasan abu-abu lengan panjang, celana jeans biru, tanpa sandal; Ibu JELAS lebih besar dan lebih tinggi dari Banu. Vacuum cleaner portable kecil model stick yang sama di kedua panel.",
+        "emotion": "semangat dan bangga",
+        "sceneAction": "Di ruang keluarga, Banu memegang vacuum cleaner portable kecil model stick dan membersihkan lantai, debu kecil tersedot ke dalam vacuum; lalu close-up lantai ruang keluarga yang bersih dan berkilau, vacuum cleaner portable kecil disandarkan rapi di dinding."
+      },
+      "textColor": "hitam",
+      "textStyle": "sempit",
+      "textZone": "bawah"
+    },
+    {
+      "body": "Piring dan sendok sudah di meja, Bu! Terima kasih sudah membantu Ibu.",
+      "factOpacity": null,
+      "factPosition": "bawah-kiri",
+      "factSize": "kecil",
+      "funFact": null,
+      "heading": "Meja Makan Siap",
+      "image": "images/ayo-bantu-ibu/page-5.webp",
+      "layout": "gambar-penuh",
+      "separatorOpacity": 55,
+      "storyboard": {
+        "composition": "Komik 2 panel vertikal potret 2:3, panel 1 Banu membawa piring dan sendok ke meja makan, Ibu tersenyum dari arah dapur; panel 2 Banu dan Ibu duduk bersama di meja makan yang rapi.",
+        "continuity": "Banu v2 dan Ibu v2 yang sama dipakai di semua halaman: Banu kaos biru monster, celana abu-abu gelap, tanpa sandal (kaki telanjang di dalam rumah); Ibu hijab beige, atasan abu-abu lengan panjang, celana jeans biru, tanpa sandal; Ibu JELAS lebih besar dan lebih tinggi dari Banu.",
+        "emotion": "senang dan bersyukur",
+        "sceneAction": "Di dapur dan ruang makan, Banu membawa piring dan sendok ke meja makan, Ibu tersenyum dari arah dapur; lalu Banu dan Ibu duduk bersama di meja makan yang rapi dan sudah siap, tersenyum satu sama lain."
+      },
+      "textColor": "hitam",
+      "textStyle": "sempit",
+      "textZone": "bawah"
+    },
+    {
+      "body": "Habis bersih-bersih, cuci tangan dulu! Membantu Ibu itu menyenangkan!",
+      "factOpacity": null,
+      "factPosition": "bawah-kiri",
+      "factSize": "kecil",
+      "funFact": null,
+      "heading": "Ibu Senang, Banu Bangga",
+      "image": "images/ayo-bantu-ibu/page-6.webp",
+      "layout": "gambar-penuh",
+      "separatorOpacity": 55,
+      "storyboard": {
+        "composition": "Komik 2 panel vertikal potret 2:3, panel 1 Banu mencuci tangan dengan sabun di wastafel kamar mandi; panel 2 Banu dan Ibu berpelukan hangat di ruang keluarga yang rapi.",
+        "continuity": "Banu v2 dan Ibu v2 yang sama dipakai di semua halaman: Banu kaos biru monster, celana abu-abu gelap, tanpa sandal (kaki telanjang di dalam rumah); Ibu hijab beige, atasan abu-abu lengan panjang, celana jeans biru, tanpa sandal; Ibu JELAS lebih besar dan lebih tinggi dari Banu.",
+        "emotion": "bahagia dan bangga",
+        "sceneAction": "Di wastafel kamar mandi, Banu mencuci tangan dengan sabun sampai berbusa, air mengalir dari keran; lalu di ruang keluarga yang rapi dan bersih, Banu dan Ibu berpelukan hangat, keduanya tersenyum bahagia."
+      },
+      "textColor": "hitam",
+      "textStyle": "sempit",
+      "textZone": "bawah"
+    }
+  ],
+  "style": "kartun",
+  "subtitle": "Banu membantu Ibu, rumah jadi rapi dan hati jadi senang.",
+  "title": "Ayo Bantu Ibu",
+  "topic": "Membantu pekerjaan rumah ibu",
+  "worldAnchor": ""
+}
