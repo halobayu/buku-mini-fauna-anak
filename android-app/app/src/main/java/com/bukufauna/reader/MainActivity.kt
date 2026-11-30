@@ -623,6 +623,11 @@ var accent = st.accent;
 pal = Object.assign({}, pal, {"paper": NEU.paper, "ink": NEU.ink, "wash": NEU.paper, "callout": NEU.accent, "calloutInk": NEU.calloutInk, "deep": NEU.deep});
 accent = NEU.accent;
 var pages = BOOK.pages || [];
+// v1.9.9: buku komik — judul, balon kata, dan caption sudah menyatu di
+// dalam gambar tiap halaman, jadi reader TIDAK me-render overlay teks
+// atau font sama sekali untuk buku ini. Penanda di level buku:
+// "format": "comic". Buku biasa tanpa field ini tetap seperti dulu.
+var isComic = String(BOOK.format || "").toLowerCase() === "comic";
 var total = pages.length + 2;
 var idx = 0;
 var dir = "next";
@@ -925,6 +930,14 @@ function coverHtml() {
       + '<p style="font-size:' + Math.max(14, px(30)) + 'px;font-weight:600;opacity:.7;margin:' + px(14) + 'px 0 0">' + esc(BOOK.subtitle) + '</p>'
       + '</div></div>';
   }
+  // v1.9.9: sampul komik sudah memuat judul di dalam gambar — tampilkan
+  // gambar saja, tanpa overlay judul/subtitle. (Kalau gambar sampul
+  // tidak ada, fallback teks di atas tetap dipakai.)
+  if (isComic) {
+    return '<div class="sheet" style="background:' + pal.paper + '">'
+      + '<img class="coverimg" src="' + BOOK.cover + '" alt=""/>'
+      + '</div>';
+  }
   return '<div class="sheet" style="background:' + pal.paper + '">'
     + '<img class="coverimg" src="' + BOOK.cover + '" alt=""/>'
     + '<div class="coverscrim" style="background:linear-gradient(to bottom, ' + pal.paper + 'F2 0%, ' + pal.paper + 'D9 26%, ' + pal.paper + '94 50%, ' + pal.paper + '47 72%, ' + pal.paper + '00 100%)"></div>'
@@ -955,6 +968,15 @@ function pageHtml(p, pi) {
       + '<div class="missingbox" style="padding:' + px(36) + 'px ' + px(20) + 'px;font-size:' + Math.max(13, px(24)) + 'px">Halaman ini belum ada gambarnya</div>'
       + '<div id="textzone" class="textzone" style="flex:1;justify-content:flex-start;gap:' + px(t.gap) + 'px;margin-top:' + px(30) + 'px">' + spreadHtml(p, pi, t) + '</div>'
       + '</div></div>';
+  }
+  // v1.9.9: halaman komik = gambar saja, tanpa kolom teks, scrim, atau
+  // kotak fakta — berlaku potret maupun landscape; navigasi tetap dari
+  // chrome (tombol + label halaman). (Gambar hilang tetap memakai
+  // fallback teks di atas, supaya halaman tidak kosong.)
+  if (isComic) {
+    return '<div class="sheet" style="background:' + pal.paper + '">'
+      + '<img class="whole" src="' + p.image + '" alt=""/>'
+      + '</div>';
   }
   // The storyboard's sceneAction is a production note for the
   // illustrator only — it is never printed on the page (Space
