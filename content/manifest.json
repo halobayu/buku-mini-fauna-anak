@@ -120,8 +120,19 @@
       "cover": "images/berpikir-sebelum-bertindak/cover.webp",
       "file": "books/berpikir-sebelum-bertindak.json",
       "pageCount": 8
+    },
+    {
+      "id": "ayo-bantu-ibu",
+      "title": "Ayo Bantu Ibu",
+      "subtitle": "Banu membantu Ibu, rumah jadi rapi dan hati jadi senang.",
+      "topic": "Membantu pekerjaan rumah ibu",
+      "style": "kartun",
+      "category": "sehari-hari",
+      "cover": "images/ayo-bantu-ibu/cover.webp",
+      "file": "books/ayo-bantu-ibu.json",
+      "pageCount": 6
     }
   ],
-  "contentVersion": 24,
+  "contentVersion": 25,
   "generatedAt": "2026-11-30T10:36:00.000Z"
 }
