@@ -109,8 +109,19 @@
       "cover": "images/siklus-air/cover.webp",
       "file": "books/siklus-air.json",
       "pageCount": 6
+    },
+    {
+      "id": "berpikir-sebelum-bertindak",
+      "title": "Berpikir sebelum Bertindak",
+      "subtitle": "Lelucon tidak lucu kalau ada yang sedih.",
+      "topic": "Berpikir sebelum bertindak",
+      "style": "kartun",
+      "category": "sehari-hari",
+      "cover": "images/berpikir-sebelum-bertindak/cover.webp",
+      "file": "books/berpikir-sebelum-bertindak.json",
+      "pageCount": 8
     }
   ],
-  "contentVersion": 23,
-  "generatedAt": "2026-11-30T05:24:09.000Z"
+  "contentVersion": 24,
+  "generatedAt": "2026-11-30T10:36:00.000Z"
 }
