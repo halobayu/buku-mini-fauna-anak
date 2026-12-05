@@ -344,6 +344,7 @@ h1{font-family:'Fredoka','Nunito',sans-serif;font-size:36px;margin:8px 0 4px;fon
 .book .ctitle{position:absolute;left:0;right:0;top:0;padding:10px 12px 4px;text-align:center;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:15px;line-height:1.25}
 .book .spine{position:absolute;top:0;bottom:0;left:0;width:9px;background:linear-gradient(to right, rgba(0,0,0,.35), rgba(0,0,0,.10), rgba(0,0,0,0))}
 .book .fore{position:absolute;top:0;bottom:0;right:0;width:4px;background:repeating-linear-gradient(to right, rgba(120,100,60,.25) 0 1px, rgba(255,252,244,.95) 1px 2.5px)}
+.audiobadge{position:absolute;right:8px;bottom:8px;z-index:2;width:30px;height:30px;border-radius:999px;background:#E9E5DD;color:#5C5041;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px rgba(90,80,64,.35)}
 .plank{height:20px;background:linear-gradient(to bottom, #F4F0E7 0%, #E7E2D6 45%, #DAD3C1 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55), 0 14px 18px -10px rgba(101,90,70,.55)}
 .plankshadow{height:8px;background:rgba(0,0,0,.10)}
 .empty{padding:40px 24px 8px;text-align:center}
@@ -415,12 +416,19 @@ function bookCell(b) {
   // Title scrim = shelf chrome: the neutral NEU paper/ink, not the
   // book's art palette (Space parity).
   var p = NEU;
+  // v1.10.0: speaker badge for audiobook titles. The manifest book
+  // entry carries "hasAudio": true (set by the content push that
+  // ships the audio); the shelf only reads the flag, it never
+  // fetches book JSONs to decide.
+  var audioBadge = b.hasAudio
+    ? '<span class="audiobadge" aria-label="Ada audio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>'
+    : '';
   return '<li class="bookcell">'
     + '<a class="book" href="book:' + b.file + '">'
     + '<img src="' + b.cover + '" alt=""/>'
     + '<span class="scrim" style="background:linear-gradient(to bottom, ' + p.paper + 'F0 0%, ' + p.paper + 'A6 52%, ' + p.paper + '00 100%)"></span>'
     + '<span class="ctitle" style="color:' + p.ink + '">' + esc(b.title) + '</span>'
-    + '<span class="spine"></span><span class="fore"></span></a></li>';
+    + '<span class="spine"></span><span class="fore"></span>' + audioBadge + '</a></li>';
 }
 function renderShelf() {
   var books = (typeof MANIFEST !== "undefined" && MANIFEST && MANIFEST.books) || [];
@@ -567,6 +575,7 @@ button{font-family:inherit}
 .navbtn{position:fixed;bottom:14px;z-index:20;width:48px;height:48px;border-radius:999px;border:0;padding:0;color:#5C5041;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:0;box-shadow:5px 5px 10px rgba(133,122,102,.5), -5px -5px 10px rgba(255,255,255,.95)}
 #prevBtn{left:76px}
 #nextBtn{right:12px}
+#audioBtn{right:12px;bottom:76px;width:56px;height:56px}
 .navbtn:active{transform:scale(.95)}
 .navbtn[disabled]{opacity:.25}
 #pageind{position:fixed;left:136px;right:72px;bottom:22px;z-index:20;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
@@ -608,7 +617,7 @@ button{font-family:inherit}
 <button class="edge" id="edgeL" aria-label="Ketuk tepi kiri untuk halaman sebelumnya"></button>
 <button class="edge" id="edgeR" aria-label="Ketuk tepi kanan untuk halaman berikutnya"></button>
 <a id="backbtn" href="shelf:" aria-label="Kembali ke rak buku"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.3 4.6 8.1 4 5.5 4c-.5 0-1 .1-1.5.2v13.1c.5-.1 1-.2 1.5-.2 2.6 0 4.8.6 6.5 2.2 1.7-1.6 3.9-2.2 6.5-2.2.5 0 1 .1 1.5.2V4.2c-.5-.1-1-.2-1.5-.2-2.6 0-4.8.6-6.5 2.2z"/><path d="M12 6.2v13.1"/></svg></a>
-<button class="navbtn" id="prevBtn" aria-label="Halaman sebelumnya"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button><div id="pageind"><span id="indlabel"></span><div class="progbar" id="progbar"><div id="prog"></div></div></div><button class="navbtn" id="nextBtn" aria-label="Halaman berikutnya"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<button class="navbtn" id="prevBtn" aria-label="Halaman sebelumnya"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button><div id="pageind"><span id="indlabel"></span><div class="progbar" id="progbar"><div id="prog"></div></div></div><button class="navbtn" id="nextBtn" aria-label="Halaman berikutnya"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><button class="navbtn" id="audioBtn" aria-label="Putar narasi" style="display:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
 """
 
 private val READER_SCRIPT = """<script>
@@ -628,6 +637,99 @@ var pages = BOOK.pages || [];
 // atau font sama sekali untuk buku ini. Penanda di level buku:
 // "format": "comic". Buku biasa tanpa field ini tetap seperti dulu.
 var isComic = String(BOOK.format || "").toLowerCase() === "comic";
+// v1.10.0: audiobook — audio per halaman + frame loop.
+// Page JSON boleh membawa `audio` (path relatif, diselesaikan persis
+// seperti `image` terhadap base URL konten) dan `loop` (array berisi
+// 2 path frame variasi). Tombol play/pause besar di chrome bawah;
+// selama audio berjalan, gambar halaman berganti base -> var1 ->
+// var2 -> base ... dengan HARD CUT (ganti src langsung, tanpa
+// transisi), tahan 1,5 detik per frame. Audio pause/habis -> cycling
+// berhenti dan frame terakhir yang tampil tetap di layar. Tanpa audio
+// (atau tanpa field loop) -> gambar statis seperti biasa. Pindah
+// halaman menghentikan audio (goNext/goPrev memanggil stopAudio()).
+var audioEl = document.createElement("audio");
+audioEl.preload = "auto";
+audioEl.style.display = "none";
+document.body.appendChild(audioEl);
+var loopTimer = null;
+var loopFrames = [];
+var loopIdx = 0;
+var audioIconPlay = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+var audioIconPause = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+function setAudioBtn(playing) {
+  var b = document.getElementById("audioBtn");
+  if (!b) return;
+  b.innerHTML = playing ? audioIconPause : audioIconPlay;
+  b.setAttribute("aria-label", playing ? "Jeda narasi" : "Putar narasi");
+}
+function stopAudio() {
+  if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+  if (audioEl && !audioEl.paused) audioEl.pause();
+  setAudioBtn(false);
+}
+function startLoop() {
+  if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+  if (!loopFrames || loopFrames.length < 2) return;
+  loopTimer = setInterval(function() {
+    loopIdx = (loopIdx + 1) % loopFrames.length;
+    var img = pageImgEl();
+    if (img) img.src = loopFrames[loopIdx];
+  }, 1500);
+}
+function pageImgEl() {
+  return document.querySelector('[data-active="1"] img.whole');
+}
+function curPage() {
+  if (idx === 0 || idx === total - 1) return null;
+  return pages[idx - 1];
+}
+function syncAudioUi() {
+  // Dipanggil di akhir render(): tombol hanya tampil di halaman yang
+  // punya audio; frame loop halaman ini disiapkan (base + variasi,
+  // variasi di-preload diam-diam supaya ganti frame tidak berkedip
+  // menunggu unduhan — TIDAK lewat preload(), yang memicu render
+  // ulang). Kalau audio sedang berjalan saat render ulang
+  // (preload gambar / fitCheck / resize membangun ulang sheet),
+  // kembalikan frame loop yang sedang tampil.
+  var p = curPage();
+  var b = document.getElementById("audioBtn");
+  var has = !!p && !isComic && !!p.audio;
+  if (b) b.style.display = has ? "" : "none";
+  if (!has) {
+    loopFrames = [];
+    if (audioEl && !audioEl.paused) stopAudio();
+    return;
+  }
+  var lv = (window.Array && Array.isArray(p.loop)) ? p.loop.slice(0, 2) : [];
+  loopFrames = [p.image].concat(lv);
+  for (var i = 1; i < loopFrames.length; i++) { var im = new Image(); im.src = loopFrames[i]; }
+  if (audioEl && !audioEl.paused && audioEl.getAttribute("data-page") === String(idx)) {
+    var img = pageImgEl();
+    if (img && loopFrames[loopIdx]) img.src = loopFrames[loopIdx];
+  }
+}
+function toggleAudio() {
+  var p = curPage();
+  if (!p || !p.audio || isComic) return;
+  if (!audioEl.paused) { audioEl.pause(); return; }
+  if (audioEl.getAttribute("src") !== p.audio) {
+    audioEl.setAttribute("src", p.audio);
+    loopIdx = 0;
+  } else if (audioEl.ended) {
+    loopIdx = 0;
+  }
+  audioEl.setAttribute("data-page", String(idx));
+  if (loopIdx === 0) {
+    var img0 = pageImgEl();
+    if (img0 && loopFrames[0]) img0.src = loopFrames[0];
+  }
+  var pr = audioEl.play();
+  if (pr && pr.catch) pr.catch(function() { setAudioBtn(false); });
+}
+audioEl.addEventListener("playing", function() { setAudioBtn(true); startLoop(); });
+audioEl.addEventListener("pause", function() { if (loopTimer) { clearInterval(loopTimer); loopTimer = null; } setAudioBtn(false); });
+audioEl.addEventListener("ended", function() { if (loopTimer) { clearInterval(loopTimer); loopTimer = null; } setAudioBtn(false); });
+audioEl.addEventListener("error", function() { if (loopTimer) { clearInterval(loopTimer); loopTimer = null; } setAudioBtn(false); });
 var total = pages.length + 2;
 var idx = 0;
 var dir = "next";
@@ -676,8 +778,8 @@ function slideLabel() {
   return "Halaman " + idx + " dari " + pages.length;
 }
 var flipTimer = null;
-function goNext() { if (idx < total - 1) { var prev = sheetHtml(); dir = "next"; idx++; render(true, prev); } }
-function goPrev() { if (idx > 0) { var prev = sheetHtml(); dir = "prev"; idx--; render(true, prev); } }
+function goNext() { if (idx < total - 1) { stopAudio(); loopIdx = 0; var prev = sheetHtml(); dir = "next"; idx++; render(true, prev); } }
+function goPrev() { if (idx > 0) { stopAudio(); loopIdx = 0; var prev = sheetHtml(); dir = "prev"; idx--; render(true, prev); } }
 function currentKey() {
   if (idx === 0) return "cover";
   if (idx === total - 1) return "";
@@ -1084,9 +1186,11 @@ function render(animate, prevContent) {
   document.getElementById("edgeL").disabled = idx === 0;
   document.getElementById("edgeR").disabled = idx >= total - 1;
   fitCheck();
+  syncAudioUi();
 }
 document.getElementById("prevBtn").addEventListener("click", goPrev);
 document.getElementById("nextBtn").addEventListener("click", goNext);
+document.getElementById("audioBtn").addEventListener("click", toggleAudio);
 document.getElementById("edgeL").addEventListener("click", goPrev);
 document.getElementById("edgeR").addEventListener("click", goNext);
 var touchX = null;
