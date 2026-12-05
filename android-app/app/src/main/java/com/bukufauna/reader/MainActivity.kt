@@ -575,7 +575,7 @@ button{font-family:inherit}
 .navbtn{position:fixed;bottom:14px;z-index:20;width:48px;height:48px;border-radius:999px;border:0;padding:0;color:#5C5041;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:0;box-shadow:5px 5px 10px rgba(133,122,102,.5), -5px -5px 10px rgba(255,255,255,.95)}
 #prevBtn{left:76px}
 #nextBtn{right:12px}
-#audioBtn{right:12px;bottom:76px;width:56px;height:56px}
+#audioBtn{right:76px;bottom:12px;width:56px;height:56px}
 .navbtn:active{transform:scale(.95)}
 .navbtn[disabled]{opacity:.25}
 #pageind{position:fixed;left:136px;right:72px;bottom:22px;z-index:20;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
