@@ -66,7 +66,12 @@
         "composition": "Wide environment 4:5 kartun buku anak; laut biru pagi yang luas memenuhi bingkai, ombak tenang, sinar matahari pagi; Banu kecil di pojok bawah berenang, kostum selam terkunci; Banu utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air dan pasir tenang.",
         "emotion": "penasaran dan ceria",
         "continuity": "Banu v2 dengan kostum selam terkunci yang sama dipakai di semua halaman: kaos biru print monster, celana gelap, clog krem tali merah, masker di dahi, snorkel biru."
-      }
+      },
+      "audio": "audio/jenis-hiu/page-1.mp3",
+      "loop": [
+        "images/jenis-hiu/page-1-var1.webp",
+        "images/jenis-hiu/page-1-var2.webp"
+      ]
     },
     {
       "heading": "Hiu Paus yang Jinak",
@@ -86,7 +91,12 @@
         "composition": "Establishing wide 4:5 kartun buku anak; hiu paus raksasa berbintik putih mengisi sebagian besar frame, utuh kepala sampai ekor, jauh lebih besar dari Banu; Banu kecil di pojok bawah kanan melambai; tubuh utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air dan pasir tenang. Zona teks: atas-kiri.",
         "emotion": "takjub dan kagum",
         "continuity": "Hiu paus berbintik putih dan Banu v2 dengan kostum selam yang sama seperti halaman sebelumnya."
-      }
+      },
+      "audio": "audio/jenis-hiu/page-2.mp3",
+      "loop": [
+        "images/jenis-hiu/page-2-var1.webp",
+        "images/jenis-hiu/page-2-var2.webp"
+      ]
     },
     {
       "heading": "Hiu Martil yang Aneh",
@@ -106,7 +116,12 @@
         "composition": "Head-focus three-quarter 4:5 kartun buku anak; hiu martil besar utuh, kepala palu horizontal dengan mata di kedua ujungnya jadi fokus, berenang di terumbu karang, tidak tertutup Banu; Banu kecil di bawah menunjuk ke arahnya; tubuh utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air dan karang tenang. Zona teks: bawah-kiri.",
         "emotion": "takjub dan penasaran",
         "continuity": "Banu v2 dengan kostum selam yang sama seperti halaman sebelumnya; hiu martil baru."
-      }
+      },
+      "audio": "audio/jenis-hiu/page-3.mp3",
+      "loop": [
+        "images/jenis-hiu/page-3-var1.webp",
+        "images/jenis-hiu/page-3-var2.webp"
+      ]
     },
     {
       "heading": "Hiu Putih Besar",
@@ -126,7 +141,12 @@
         "composition": "Action close-up 4:5 kartun buku anak, diagonal dinamis; hiu putih besar utuh, badan torpedo abu-abu atas putih bawah, gigi segitiga jadi fokus, meluncur cepat; Banu kecil di kejauhan atas menoleh ke arahnya; tubuh utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air dan pasir tenang.",
         "emotion": "seru dan waspada",
         "continuity": "Banu v2 dengan kostum selam yang sama seperti halaman sebelumnya; hiu putih besar baru."
-      }
+      },
+      "audio": "audio/jenis-hiu/page-4.mp3",
+      "loop": [
+        "images/jenis-hiu/page-4-var1.webp",
+        "images/jenis-hiu/page-4-var2.webp"
+      ]
     },
     {
       "heading": "Hiu Macan Bergaris",
@@ -146,7 +166,12 @@
         "composition": "Camouflage/hidden 4:5 kartun buku anak; hiu macan besar utuh diagonal kepala-ekor, garis-garis gelap seperti harimau jelas, berenang di laut tropis; Banu kecil di samping menatap garis-garisnya; tubuh utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air dan karang tenang. Zona teks: atas-kanan.",
         "emotion": "takjub dan penasaran",
         "continuity": "Banu v2 dengan kostum selam yang sama seperti halaman sebelumnya; hiu macan baru."
-      }
+      },
+      "audio": "audio/jenis-hiu/page-5.mp3",
+      "loop": [
+        "images/jenis-hiu/page-5-var1.webp",
+        "images/jenis-hiu/page-5-var2.webp"
+      ]
     },
     {
       "heading": "Pulang dengan Cerita Seru",
@@ -166,7 +191,12 @@
         "composition": "Life-cycle/multi-subject 4:5 kartun buku anak, framing lebar; hiu paus besar, hiu martil, dan hiu macan semuanya utuh dan tidak ter-crop, beda skala antar-spesies; Banu kecil di tengah bawah tersenyum ke arah pembaca; tubuh utuh di area aman, margin 10% semua tepi; seperempat bawah hanya air dan pasir tenang. Zona teks: atas.",
         "emotion": "hangat dan penuh cerita",
         "continuity": "Ketiga hiu dan Banu v2 yang sama seperti halaman-halaman sebelumnya, kini bersama."
-      }
+      },
+      "audio": "audio/jenis-hiu/page-6.mp3",
+      "loop": [
+        "images/jenis-hiu/page-6-var1.webp",
+        "images/jenis-hiu/page-6-var2.webp"
+      ]
     }
   ]
 }
