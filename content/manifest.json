@@ -132,8 +132,30 @@
       "cover": "images/ayo-bantu-ibu/cover.webp",
       "file": "books/ayo-bantu-ibu.json",
       "pageCount": 6
+    },
+    {
+      "id": "metamorfosis-serangga",
+      "title": "Metamorfosis Serangga",
+      "subtitle": "Ada yang berubah lewat kepompong, ada yang langsung membesar!",
+      "topic": "Berbagai macam metamorfosis serangga",
+      "style": "kartun",
+      "category": "fauna",
+      "cover": "images/metamorfosis-serangga/cover.webp",
+      "file": "books/metamorfosis-serangga.json",
+      "pageCount": 8
+    },
+    {
+      "id": "gunung-berapi",
+      "title": "Gunung Berapi",
+      "subtitle": "Gunung berapi tidak semuanya sama bentuknya!",
+      "topic": "Macam macam type gunung berapi",
+      "style": "pensil",
+      "category": "sains",
+      "cover": "images/gunung-berapi/cover.webp",
+      "file": "books/gunung-berapi.json",
+      "pageCount": 8
     }
   ],
-  "contentVersion": 26,
-  "generatedAt": "2026-12-05T12:42:47.000Z"
+  "contentVersion": 27,
+  "generatedAt": "2026-12-06T01:12:28.000Z"
 }
