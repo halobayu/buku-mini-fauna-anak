@@ -154,8 +154,19 @@
       "cover": "images/gunung-berapi/cover.webp",
       "file": "books/gunung-berapi.json",
       "pageCount": 8
+    },
+    {
+      "id": "mengenal-virus-dan-bakteri",
+      "title": "Mengenal Virus dan Bakteri",
+      "subtitle": "Kuman kecil yang tak terlihat bisa bikin kita sakit — yuk kenali mereka!",
+      "topic": "Berbagai macam virus dan bakteri yang membuat kita sakit",
+      "style": "kartun",
+      "category": "sains",
+      "cover": "images/mengenal-virus-dan-bakteri/cover.webp",
+      "file": "books/mengenal-virus-dan-bakteri.json",
+      "pageCount": 8
     }
   ],
-  "contentVersion": 27,
-  "generatedAt": "2026-12-06T01:12:28.000Z"
+  "contentVersion": 28,
+  "generatedAt": "2026-12-06T01:22:43.000Z"
 }
